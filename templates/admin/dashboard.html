@@ -1,0 +1,552 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>ClinicQueue | Admin Dashboard</title>
+
+    <style>
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #f5f7fb;
+            color: #172033;
+        }
+
+        .layout {
+            display: flex;
+            min-height: 100vh;
+        }
+
+        /* SIDEBAR */
+
+        .sidebar {
+            width: 240px;
+            background: #111827;
+            color: white;
+            padding: 25px 15px;
+            position: fixed;
+            top: 0;
+            bottom: 0;
+        }
+
+        .logo {
+            font-size: 24px;
+            font-weight: bold;
+            margin: 5px 10px 5px;
+        }
+
+        .subtitle {
+            color: #9ca3af;
+            font-size: 12px;
+            margin: 0 10px 30px;
+        }
+
+        .section {
+            color: #6b7280;
+            font-size: 11px;
+            margin: 20px 10px 8px;
+            text-transform: uppercase;
+        }
+
+        .menu a {
+            display: block;
+            padding: 13px 12px;
+            margin: 5px 0;
+            border-radius: 8px;
+            color: #d1d5db;
+            text-decoration: none;
+            font-size: 14px;
+        }
+
+        .menu a:hover,
+        .menu a.active {
+            background: #2563eb;
+            color: white;
+        }
+
+        /* MAIN */
+
+        .main {
+            margin-left: 240px;
+            width: calc(100% - 240px);
+            padding: 35px;
+        }
+
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 30px;
+        }
+
+        h1 {
+            margin: 0 0 8px;
+            font-size: 28px;
+        }
+
+        .header p {
+            margin: 0;
+            color: #6b7280;
+        }
+
+        .admin {
+            background: white;
+            border: 1px solid #e5e7eb;
+            padding: 10px 15px;
+            border-radius: 25px;
+        }
+
+        /* STAT CARDS */
+
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 18px;
+            margin-bottom: 30px;
+        }
+
+        .stat {
+            background: white;
+            padding: 22px;
+            border-radius: 12px;
+            border: 1px solid #e5e7eb;
+        }
+
+        .stat-title {
+            color: #6b7280;
+            font-size: 13px;
+        }
+
+        .stat-number {
+            font-size: 30px;
+            font-weight: bold;
+            margin-top: 10px;
+        }
+
+        /* QUICK ACTIONS */
+
+        .card {
+            background: white;
+            border: 1px solid #e5e7eb;
+            border-radius: 14px;
+            padding: 25px;
+            margin-bottom: 25px;
+        }
+
+        .card h2 {
+            margin-top: 0;
+        }
+
+        .actions {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 15px;
+        }
+
+        .action {
+            display: block;
+            padding: 20px;
+            border-radius: 10px;
+            background: #f8fafc;
+            border: 1px solid #e5e7eb;
+            text-decoration: none;
+            color: #172033;
+        }
+
+        .action:hover {
+            border-color: #2563eb;
+            background: #eff6ff;
+        }
+
+        .icon {
+            font-size: 25px;
+            margin-bottom: 10px;
+        }
+
+        .action strong {
+            display: block;
+            margin-bottom: 5px;
+        }
+
+        .action span {
+            font-size: 12px;
+            color: #6b7280;
+        }
+
+        /* MOBILE */
+
+        @media (max-width: 900px) {
+
+            .stats {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .actions {
+                grid-template-columns: 1fr 1fr;
+            }
+
+        }
+
+        @media (max-width: 650px) {
+
+            .sidebar {
+                position: relative;
+                width: 100%;
+            }
+
+            .main {
+                margin-left: 0;
+                width: 100%;
+                padding: 20px;
+            }
+
+            .layout {
+                display: block;
+            }
+
+            .stats,
+            .actions {
+                grid-template-columns: 1fr;
+            }
+
+            .header {
+                display: block;
+            }
+
+            .admin {
+                display: inline-block;
+                margin-top: 15px;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+<div class="layout">
+
+
+    <!-- SIDEBAR -->
+
+    <aside class="sidebar">
+
+        <div class="logo">
+            ClinicQueue
+        </div>
+
+        <div class="subtitle">
+            Admin Portal
+        </div>
+
+
+        <div class="section">
+            Main Menu
+        </div>
+
+
+        <nav class="menu">
+
+            <a
+                href="{{ url_for('admin.dashboard') }}"
+                class="active"
+            >
+                🏠 Dashboard
+            </a>
+
+
+            <a href="{{ url_for('admin.doctors') }}">
+                👨‍⚕️ Doctors
+            </a>
+
+
+            <a href="{{ url_for('admin.patients') }}">
+                👥 Patients
+            </a>
+
+
+            <a href="{{ url_for('admin.appointments') }}">
+                📅 Appointments
+            </a>
+
+
+            <a href="{{ url_for('admin.clinics') }}">
+                🏥 Clinics
+            </a>
+
+
+            <a href="{{ url_for('admin.queue_monitor') }}">
+                🎫 Queue
+            </a>
+
+        </nav>
+
+
+        <div class="section">
+            System
+        </div>
+
+
+        <nav class="menu">
+
+            <a href="{{ url_for('auth.logout') }}">
+                🚪 Logout
+            </a>
+
+        </nav>
+
+    </aside>
+
+
+    <!-- MAIN -->
+
+    <main class="main">
+
+
+        <div class="header">
+
+            <div>
+
+                <h1>
+                    Admin Dashboard
+                </h1>
+
+                <p>
+                    Manage ClinicQueue from one place.
+                </p>
+
+            </div>
+
+
+            <div class="admin">
+                👤 Administrator
+            </div>
+
+        </div>
+
+
+        <!-- STATISTICS -->
+
+        <div class="stats">
+
+            <div class="stat">
+
+                <div class="stat-title">
+                    Total Patients
+                </div>
+
+                <div class="stat-number">
+                    {{ total_patients }}
+                </div>
+
+            </div>
+
+
+            <div class="stat">
+
+                <div class="stat-title">
+                    Total Doctors
+                </div>
+
+                <div class="stat-number">
+                    {{ total_doctors }}
+                </div>
+
+            </div>
+
+
+            <div class="stat">
+
+                <div class="stat-title">
+                    Appointments
+                </div>
+
+                <div class="stat-number">
+                    {{ total_appointments }}
+                </div>
+
+            </div>
+
+
+            <div class="stat">
+
+                <div class="stat-title">
+                    Queue Entries
+                </div>
+
+                <div class="stat-number">
+                    {{ active_queue }}
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- QUICK ACTIONS -->
+
+        <div class="card">
+
+            <h2>
+                Quick Actions
+            </h2>
+
+
+            <div class="actions">
+
+
+                <!-- ADD DOCTOR -->
+
+                <a
+                    href="{{ url_for('admin.add_doctor') }}"
+                    class="action"
+                >
+
+                    <div class="icon">
+                        👨‍⚕️
+                    </div>
+
+                    <strong>
+                        Add / Manage Doctor
+                    </strong>
+
+                    <span>
+                        Manage doctor accounts
+                    </span>
+
+                </a>
+
+
+                <!-- ADD PATIENT -->
+
+                <a
+                    href="{{ url_for('admin.add_patient') }}"
+                    class="action"
+                >
+
+                    <div class="icon">
+                        👤
+                    </div>
+
+                    <strong>
+                        Add / Manage Patient
+                    </strong>
+
+                    <span>
+                        Manage registered patients
+                    </span>
+
+                </a>
+
+
+                <!-- APPOINTMENTS -->
+
+                <a
+                    href="{{ url_for('admin.appointments') }}"
+                    class="action"
+                >
+
+                    <div class="icon">
+                        📅
+                    </div>
+
+                    <strong>
+                        Appointments
+                    </strong>
+
+                    <span>
+                        View clinic appointments
+                    </span>
+
+                </a>
+
+
+                <!-- CLINICS -->
+
+                <a
+                    href="{{ url_for('admin.clinics') }}"
+                    class="action"
+                >
+
+                    <div class="icon">
+                        🏥
+                    </div>
+
+                    <strong>
+                        Clinics
+                    </strong>
+
+                    <span>
+                        Manage clinic information
+                    </span>
+
+                </a>
+
+
+                <!-- QUEUE -->
+
+                <a
+                    href="{{ url_for('admin.queue_monitor') }}"
+                    class="action"
+                >
+
+                    <div class="icon">
+                        🎫
+                    </div>
+
+                    <strong>
+                        Queue Monitor
+                    </strong>
+
+                    <span>
+                        Monitor patients waiting
+                    </span>
+
+                </a>
+
+
+                <!-- DOCTOR DIRECTORY -->
+
+                <a
+                    href="{{ url_for('admin.doctors') }}"
+                    class="action"
+                >
+
+                    <div class="icon">
+                        📋
+                    </div>
+
+                    <strong>
+                        Doctor Directory
+                    </strong>
+
+                    <span>
+                        View all doctors
+                    </span>
+
+                </a>
+
+
+            </div>
+
+        </div>
+
+    </main>
+
+</div>
+
+</body>
+
+</html>

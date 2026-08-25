@@ -1,0 +1,423 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>ClinicQueue | Patients</title>
+
+    <style>
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #f5f7fb;
+            color: #172033;
+        }
+
+        .layout {
+            display: flex;
+            min-height: 100vh;
+        }
+
+        .sidebar {
+            width: 240px;
+            background: #111827;
+            color: white;
+            padding: 25px 15px;
+            position: fixed;
+            top: 0;
+            bottom: 0;
+        }
+
+        .logo {
+            font-size: 24px;
+            font-weight: bold;
+            margin: 5px 10px;
+        }
+
+        .subtitle {
+            color: #9ca3af;
+            font-size: 12px;
+            margin: 5px 10px 30px;
+        }
+
+        .section {
+            color: #6b7280;
+            font-size: 11px;
+            text-transform: uppercase;
+            margin: 20px 10px 8px;
+        }
+
+        .menu a {
+            display: block;
+            color: #d1d5db;
+            text-decoration: none;
+            padding: 13px 12px;
+            border-radius: 8px;
+            margin: 5px 0;
+            font-size: 14px;
+        }
+
+        .menu a:hover,
+        .menu a.active {
+            background: #2563eb;
+            color: white;
+        }
+
+        .main {
+            margin-left: 240px;
+            width: calc(100% - 240px);
+            padding: 35px;
+        }
+
+        .header {
+            margin-bottom: 25px;
+        }
+
+        .header h1 {
+            margin: 0 0 7px;
+        }
+
+        .header p {
+            margin: 0;
+            color: #6b7280;
+        }
+
+        .card {
+            background: white;
+            border: 1px solid #e5e7eb;
+            border-radius: 14px;
+            overflow: hidden;
+        }
+
+        .card-header {
+            padding: 22px;
+            border-bottom: 1px solid #e5e7eb;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .card-header h2 {
+            margin: 0;
+            font-size: 18px;
+        }
+
+        .count {
+            color: #6b7280;
+            font-size: 13px;
+        }
+
+        .search {
+            margin: 20px;
+        }
+
+        .search input {
+            width: 100%;
+            max-width: 450px;
+            padding: 13px;
+            border: 1px solid #d1d5db;
+            border-radius: 8px;
+            font-size: 14px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        th {
+            background: #f9fafb;
+            text-align: left;
+            padding: 14px 20px;
+            font-size: 11px;
+            color: #6b7280;
+            text-transform: uppercase;
+        }
+
+        td {
+            padding: 16px 20px;
+            border-top: 1px solid #f0f1f3;
+            font-size: 14px;
+        }
+
+        .patient {
+            font-weight: bold;
+        }
+
+        .phone {
+            color: #6b7280;
+        }
+
+        .empty {
+            text-align: center;
+            padding: 50px;
+            color: #6b7280;
+        }
+
+        @media (max-width: 700px) {
+
+            .layout {
+                display: block;
+            }
+
+            .sidebar {
+                position: relative;
+                width: 100%;
+            }
+
+            .main {
+                margin-left: 0;
+                width: 100%;
+                padding: 20px;
+            }
+
+            table {
+                min-width: 600px;
+            }
+
+            .card {
+                overflow-x: auto;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+<div class="layout">
+
+
+    <!-- SIDEBAR -->
+
+    <aside class="sidebar">
+
+        <div class="logo">
+            ClinicQueue
+        </div>
+
+        <div class="subtitle">
+            Admin Portal
+        </div>
+
+
+        <div class="section">
+            Main Menu
+        </div>
+
+
+        <nav class="menu">
+
+            <a href="{{ url_for('admin.dashboard') }}">
+                🏠 Dashboard
+            </a>
+
+            <a href="{{ url_for('admin.doctors') }}">
+                👨‍⚕️ Doctors
+            </a>
+
+            <a
+                href="{{ url_for('admin.patients') }}"
+                class="active"
+            >
+                👥 Patients
+            </a>
+
+            <a href="{{ url_for('admin.appointments') }}">
+                📅 Appointments
+            </a>
+
+            <a href="{{ url_for('admin.clinics') }}">
+                🏥 Clinics
+            </a>
+
+            <a href="{{ url_for('admin.queue_monitor') }}">
+                🎫 Queue
+            </a>
+
+        </nav>
+
+
+        <div class="section">
+            System
+        </div>
+
+        <nav class="menu">
+
+            <a href="{{ url_for('auth.logout') }}">
+                🚪 Logout
+            </a>
+
+        </nav>
+
+    </aside>
+
+
+    <!-- MAIN -->
+
+    <main class="main">
+
+        <div class="header">
+
+            <h1>
+                Patients
+            </h1>
+
+            <p>
+                View and manage registered ClinicQueue patients.
+            </p>
+
+        </div>
+
+
+        <div class="card">
+
+
+            <div class="card-header">
+
+                <h2>
+                    Patient Directory
+                </h2>
+
+                <span class="count">
+                    {{ patients|length }} patient(s)
+                </span>
+
+            </div>
+
+
+            <div class="search">
+
+                <input
+                    type="text"
+                    id="search"
+                    placeholder="Search patient..."
+                    onkeyup="searchPatients()"
+                >
+
+            </div>
+
+
+            {% if patients %}
+
+            <table id="patientTable">
+
+                <thead>
+
+                    <tr>
+
+                        <th>
+                            Patient
+                        </th>
+
+                        <th>
+                            Email
+                        </th>
+
+                        <th>
+                            Phone
+                        </th>
+
+                    </tr>
+
+                </thead>
+
+
+                <tbody>
+
+                {% for patient in patients %}
+
+                    <tr>
+
+                        <td class="patient">
+                            {{ patient.full_name }}
+                        </td>
+
+                        <td>
+                            {{ patient.email }}
+                        </td>
+
+                        <td class="phone">
+                            {{ patient.phone or "Not provided" }}
+                        </td>
+
+                    </tr>
+
+                {% endfor %}
+
+                </tbody>
+
+            </table>
+
+            {% else %}
+
+            <div class="empty">
+
+                <h3>
+                    No patients found
+                </h3>
+
+                <p>
+                    There are currently no registered patients.
+                </p>
+
+            </div>
+
+            {% endif %}
+
+
+        </div>
+
+    </main>
+
+</div>
+
+
+<script>
+
+function searchPatients() {
+
+    let input =
+        document
+        .getElementById("search")
+        .value
+        .toLowerCase();
+
+    let rows =
+        document
+        .querySelectorAll("#patientTable tbody tr");
+
+    rows.forEach(function(row) {
+
+        let text =
+            row.textContent.toLowerCase();
+
+        row.style.display =
+            text.includes(input)
+            ? ""
+            : "none";
+
+    });
+
+}
+
+</script>
+
+</body>
+
+</html>

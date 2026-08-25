@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>ClinicQueue | Clinics</title>
+    <a
+    href="{{ url_for('admin.add_clinic') }}"
+    style="
+        display:inline-block;
+        margin-top:18px;
+        padding:12px 18px;
+        background:#2563eb;
+        color:white;
+        text-decoration:none;
+        border-radius:8px;
+        font-weight:bold;
+    "
+>
+    + Add New Clinic
+</a>
+
+    <style>
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #f5f7fb;
+            color: #172033;
+        }
+
+        .layout {
+            display: flex;
+            min-height: 100vh;
+        }
+
+        .sidebar {
+            width: 240px;
+            background: #111827;
+            color: white;
+            padding: 25px 15px;
+            position: fixed;
+            top: 0;
+            bottom: 0;
+        }
+
+        .logo {
+            font-size: 24px;
+            font-weight: bold;
+            margin: 5px 10px;
+        }
+
+        .subtitle {
+            color: #9ca3af;
+            font-size: 12px;
+            margin: 5px 10px 30px;
+        }
+
+        .section {
+            color: #6b7280;
+            font-size: 11px;
+            text-transform: uppercase;
+            margin: 20px 10px 8px;
+        }
+
+        .menu a {
+            display: block;
+            color: #d1d5db;
+            text-decoration: none;
+            padding: 13px 12px;
+            border-radius: 8px;
+            margin: 5px 0;
+            font-size: 14px;
+        }
+
+        .menu a:hover,
+        .menu a.active {
+            background: #2563eb;
+            color: white;
+        }
+
+        .main {
+            margin-left: 240px;
+            width: calc(100% - 240px);
+            padding: 35px;
+        }
+
+        .header {
+            margin-bottom: 25px;
+        }
+
+        .header h1 {
+            margin: 0 0 7px;
+        }
+
+        .header p {
+            margin: 0;
+            color: #6b7280;
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+        }
+
+        .clinic {
+            background: white;
+            border: 1px solid #e5e7eb;
+            border-radius: 14px;
+            padding: 25px;
+        }
+
+        .clinic-icon {
+            font-size: 30px;
+            margin-bottom: 15px;
+        }
+
+        .clinic h2 {
+            margin: 0 0 15px;
+            font-size: 19px;
+        }
+
+        .info {
+            margin: 10px 0;
+            color: #6b7280;
+            font-size: 14px;
+        }
+
+        .empty {
+            background: white;
+            border-radius: 14px;
+            padding: 50px;
+            text-align: center;
+            color: #6b7280;
+        }
+
+        @media (max-width: 900px) {
+
+            .grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+        }
+
+        @media (max-width: 700px) {
+
+            .layout {
+                display: block;
+            }
+
+            .sidebar {
+                position: relative;
+                width: 100%;
+            }
+
+            .main {
+                margin-left: 0;
+                width: 100%;
+                padding: 20px;
+            }
+
+            .grid {
+                grid-template-columns: 1fr;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+<div class="layout">
+
+
+    <!-- SIDEBAR -->
+
+    <aside class="sidebar">
+
+        <div class="logo">
+            ClinicQueue
+        </div>
+
+        <div class="subtitle">
+            Admin Portal
+        </div>
+
+        <div class="section">
+            Main Menu
+        </div>
+
+        <nav class="menu">
+
+            <a href="{{ url_for('admin.dashboard') }}">
+                🏠 Dashboard
+            </a>
+
+            <a href="{{ url_for('admin.doctors') }}">
+                👨‍⚕️ Doctors
+            </a>
+
+            <a href="{{ url_for('admin.patients') }}">
+                👥 Patients
+            </a>
+
+            <a href="{{ url_for('admin.appointments') }}">
+                📅 Appointments
+            </a>
+
+            <a
+                href="{{ url_for('admin.clinics') }}"
+                class="active"
+            >
+                🏥 Clinics
+            </a>
+
+            <a href="{{ url_for('admin.queue_monitor') }}">
+                🎫 Queue
+            </a>
+
+        </nav>
+
+        <div class="section">
+            System
+        </div>
+
+        <nav class="menu">
+
+            <a href="{{ url_for('auth.logout') }}">
+                🚪 Logout
+            </a>
+
+        </nav>
+
+    </aside>
+
+
+    <!-- MAIN -->
+
+    <main class="main">
+
+        <div class="header">
+
+            <h1>
+                Clinics
+            </h1>
+
+            <p>
+                Manage ClinicQueue clinic locations.
+            </p>
+
+        </div>
+
+
+        {% if clinics %}
+
+        <div class="grid">
+
+        {% for clinic in clinics %}
+
+            <div class="clinic">
+
+                <div class="clinic-icon">
+                    🏥
+                </div>
+
+                <h2>
+                    {{ clinic.name }}
+                </h2>
+
+                <div class="info">
+                    📍 {{ clinic.address or "Address not provided" }}
+                </div>
+
+                <div class="info">
+                    📞 {{ clinic.phone or "Phone not provided" }}
+                </div>
+
+            </div>
+
+        {% endfor %}
+
+        </div>
+
+        {% else %}
+
+        <div class="empty">
+
+            <h2>
+                No clinics found
+            </h2>
+
+            <p>
+                There are currently no clinics registered.
+            </p>
+
+        </div>
+
+        {% endif %}
+
+    </main>
+
+</div>
+
+</body>
+
+</html>

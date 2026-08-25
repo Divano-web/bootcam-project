@@ -1,0 +1,988 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>Book Appointment | ClinicQueue</title>
+
+
+    <style>
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+
+        body {
+
+            min-height: 100vh;
+
+            font-family:
+                Arial,
+                Helvetica,
+                sans-serif;
+
+            background: #f3f7f6;
+
+            color: #172033;
+
+            padding: 30px;
+        }
+
+
+        /* ==============================
+           PAGE
+        ============================== */
+
+        .page {
+
+            max-width: 1150px;
+
+            margin: auto;
+        }
+
+
+        /* ==============================
+           TOP BAR
+        ============================== */
+
+        .topbar {
+
+            display: flex;
+
+            justify-content: space-between;
+
+            align-items: center;
+
+            margin-bottom: 25px;
+        }
+
+
+        .brand {
+
+            display: flex;
+
+            align-items: center;
+
+            gap: 10px;
+        }
+
+
+        .brand-mark {
+
+            width: 40px;
+
+            height: 40px;
+
+            background: #0f766e;
+
+            color: white;
+
+            border-radius: 10px;
+
+            display: flex;
+
+            align-items: center;
+
+            justify-content: center;
+
+            font-weight: bold;
+
+            font-size: 19px;
+        }
+
+
+        .brand-name {
+
+            font-size: 21px;
+
+            font-weight: 800;
+        }
+
+
+        .appointments-link {
+
+            text-decoration: none;
+
+            color: #0f766e;
+
+            font-size: 13px;
+
+            font-weight: bold;
+
+            background: white;
+
+            border: 1px solid #d8e3e1;
+
+            padding: 11px 17px;
+
+            border-radius: 8px;
+
+            transition: 0.2s;
+        }
+
+
+        .appointments-link:hover {
+
+            background: #0f766e;
+
+            color: white;
+        }
+
+
+        /* ==============================
+           HERO
+        ============================== */
+
+        .hero {
+
+            min-height: 230px;
+
+            border-radius: 18px;
+
+            overflow: hidden;
+
+            position: relative;
+
+            margin-bottom: 25px;
+
+            background:
+
+                linear-gradient(
+                    rgba(7, 67, 63, 0.68),
+                    rgba(7, 67, 63, 0.75)
+                ),
+
+                url("https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?auto=format&fit=crop&w=1400&q=85");
+
+            background-size: cover;
+
+            background-position: center;
+        }
+
+
+        .hero-content {
+
+            padding: 40px;
+
+            color: white;
+
+            max-width: 650px;
+        }
+
+
+        .hero-label {
+
+            font-size: 11px;
+
+            font-weight: bold;
+
+            text-transform: uppercase;
+
+            letter-spacing: 1.5px;
+
+            color: #b8ebe5;
+
+            margin-bottom: 10px;
+        }
+
+
+        .hero h1 {
+
+            font-size: 34px;
+
+            line-height: 1.15;
+
+            margin-bottom: 12px;
+        }
+
+
+        .hero p {
+
+            color: #dcefed;
+
+            font-size: 14px;
+
+            line-height: 1.7;
+        }
+
+
+        /* ==============================
+           MAIN CONTENT
+        ============================== */
+
+        .content {
+
+            display: grid;
+
+            grid-template-columns: 1fr 330px;
+
+            gap: 25px;
+
+            align-items: start;
+        }
+
+
+        /* ==============================
+           FORM CARD
+        ============================== */
+
+        .form-card {
+
+            background: white;
+
+            border-radius: 16px;
+
+            padding: 32px;
+
+            box-shadow:
+                0 10px 35px rgba(15, 23, 42, 0.07);
+        }
+
+
+        .form-title {
+
+            margin-bottom: 25px;
+        }
+
+
+        .form-title h2 {
+
+            font-size: 22px;
+
+            margin-bottom: 7px;
+        }
+
+
+        .form-title p {
+
+            color: #64748b;
+
+            font-size: 13px;
+        }
+
+
+        /* ==============================
+           FLASH MESSAGES
+        ============================== */
+
+        .messages {
+
+            margin-bottom: 20px;
+        }
+
+
+        .message {
+
+            background: #fff7ed;
+
+            border: 1px solid #fed7aa;
+
+            color: #9a3412;
+
+            padding: 12px 14px;
+
+            border-radius: 8px;
+
+            font-size: 13px;
+
+            margin-bottom: 8px;
+        }
+
+
+        /* ==============================
+           FORM
+        ============================== */
+
+        form {
+
+            display: flex;
+
+            flex-direction: column;
+
+            gap: 19px;
+        }
+
+
+        .field {
+
+            display: flex;
+
+            flex-direction: column;
+
+            gap: 8px;
+        }
+
+
+        .field-row {
+
+            display: grid;
+
+            grid-template-columns: 1fr 1fr;
+
+            gap: 18px;
+        }
+
+
+        label {
+
+            font-size: 13px;
+
+            font-weight: bold;
+
+            color: #334155;
+        }
+
+
+        input,
+        select,
+        textarea {
+
+            width: 100%;
+
+            border: 1px solid #d7dee5;
+
+            border-radius: 9px;
+
+            background: white;
+
+            color: #172033;
+
+            font-family: inherit;
+
+            font-size: 14px;
+
+            outline: none;
+
+            transition: 0.2s;
+        }
+
+
+        input,
+        select {
+
+            height: 48px;
+
+            padding: 0 13px;
+        }
+
+
+        textarea {
+
+            padding: 13px;
+
+            resize: vertical;
+
+            min-height: 120px;
+        }
+
+
+        input:focus,
+        select:focus,
+        textarea:focus {
+
+            border-color: #0f766e;
+
+            box-shadow:
+                0 0 0 3px rgba(15,118,110,0.09);
+        }
+
+
+        /* ==============================
+           BUTTON
+        ============================== */
+
+        .submit-btn {
+
+            height: 50px;
+
+            border: none;
+
+            border-radius: 9px;
+
+            background: #0f766e;
+
+            color: white;
+
+            font-size: 14px;
+
+            font-weight: bold;
+
+            cursor: pointer;
+
+            transition: 0.2s;
+        }
+
+
+        .submit-btn:hover {
+
+            background: #115e59;
+
+            transform: translateY(-1px);
+
+            box-shadow:
+                0 8px 20px rgba(15,118,110,0.18);
+        }
+
+
+        /* ==============================
+           SIDE INFORMATION
+        ============================== */
+
+        .info-card {
+
+            background: #0f766e;
+
+            color: white;
+
+            border-radius: 16px;
+
+            padding: 28px;
+
+            box-shadow:
+                0 10px 30px rgba(15,118,110,0.12);
+        }
+
+
+        .info-card h3 {
+
+            font-size: 19px;
+
+            margin-bottom: 18px;
+        }
+
+
+        .info-item {
+
+            padding: 16px 0;
+
+            border-bottom:
+                1px solid rgba(255,255,255,0.18);
+        }
+
+
+        .info-item:last-child {
+
+            border-bottom: none;
+        }
+
+
+        .info-item strong {
+
+            display: block;
+
+            font-size: 13px;
+
+            margin-bottom: 5px;
+        }
+
+
+        .info-item span {
+
+            display: block;
+
+            color: #cce8e5;
+
+            font-size: 12px;
+
+            line-height: 1.6;
+        }
+
+
+        /* ==============================
+           MOBILE
+        ============================== */
+
+        @media (max-width: 850px) {
+
+            body {
+
+                padding: 15px;
+            }
+
+
+            .content {
+
+                grid-template-columns: 1fr;
+            }
+
+
+            .info-card {
+
+                order: 2;
+            }
+
+
+            .hero-content {
+
+                padding: 30px;
+            }
+
+
+            .hero h1 {
+
+                font-size: 29px;
+            }
+
+        }
+
+
+        @media (max-width: 600px) {
+
+            .topbar {
+
+                align-items: flex-start;
+
+                gap: 15px;
+
+                flex-direction: column;
+            }
+
+
+            .field-row {
+
+                grid-template-columns: 1fr;
+            }
+
+
+            .form-card {
+
+                padding: 23px;
+            }
+
+
+            .hero {
+
+                min-height: 260px;
+            }
+
+
+            .hero-content {
+
+                padding: 25px;
+            }
+
+        }
+
+    </style>
+    <link
+    rel="stylesheet"
+    href="{{ url_for('static', filename='accessibility.css') }}"
+>
+
+</head>
+
+
+<body>
+
+
+<div class="page">
+
+
+    <!-- ==============================
+         TOP BAR
+    ============================== -->
+
+    <div class="topbar">
+
+
+        <div class="brand">
+
+            <div class="brand-mark">
+                C
+            </div>
+
+            <div class="brand-name">
+                ClinicQueue
+            </div>
+
+        </div>
+
+
+        <a
+            class="appointments-link"
+            href="{{ url_for('appointment.my_appointments') }}"
+        >
+            My Appointments
+        </a>
+
+
+    </div>
+
+
+
+    <!-- ==============================
+         HERO
+    ============================== -->
+
+    <section class="hero">
+
+        <div class="hero-content">
+
+            <div class="hero-label">
+                Patient Services
+            </div>
+
+            <h1>
+                Book your healthcare appointment
+            </h1>
+
+            <p>
+                Choose a doctor, select a convenient date
+                and time, and tell us what you need help
+                with. ClinicQueue helps you spend less
+                time waiting and more time receiving care.
+            </p>
+
+        </div>
+
+    </section>
+
+
+
+    <!-- ==============================
+         CONTENT
+    ============================== -->
+
+    <div class="content">
+
+
+        <!-- ==========================
+             BOOKING FORM
+        =========================== -->
+
+        <section class="form-card">
+
+
+            <div class="form-title">
+
+                <h2>
+                    Appointment Details
+                </h2>
+
+                <p>
+                    Please provide the information below
+                    to schedule your visit.
+                </p>
+
+            </div>
+
+
+
+            <!-- FLASH MESSAGES -->
+
+            {% with messages = get_flashed_messages() %}
+
+                {% if messages %}
+
+                    <div class="messages">
+
+                        {% for message in messages %}
+
+                            <div class="message">
+                                {{ message }}
+                            </div>
+
+                        {% endfor %}
+
+                    </div>
+
+                {% endif %}
+
+            {% endwith %}
+
+
+
+            <form method="POST">
+
+
+                <!-- DOCTOR -->
+
+                <div class="field">
+
+                    <label for="doctor_id">
+                        Select Doctor
+                    </label>
+
+                    <select
+                        id="doctor_id"
+                        name="doctor_id"
+                        required
+                    >
+
+                        <option value="">
+                            -- Select Doctor --
+                        </option>
+
+
+                        {% for doctor in doctors %}
+
+                            <option value="{{ doctor.id }}">
+
+                                Dr. {{ doctor.full_name }}
+
+                                {% if doctor.specialization %}
+
+                                    - {{ doctor.specialization }}
+
+                                {% endif %}
+
+                            </option>
+
+                        {% endfor %}
+
+                    </select>
+
+                </div>
+
+
+
+                <!-- DATE + TIME -->
+
+                <div class="field-row">
+
+
+                    <div class="field">
+
+                        <label for="appointment_date">
+                            Appointment Date
+                        </label>
+
+                        <input
+                            type="date"
+                            id="appointment_date"
+                            name="appointment_date"
+                            required
+                        >
+
+                    </div>
+
+
+                    <div class="field">
+
+                        <label for="appointment_time">
+                            Appointment Time
+                        </label>
+
+                        <input
+                            type="time"
+                            id="appointment_time"
+                            name="appointment_time"
+                            required
+                        >
+
+                    </div>
+
+
+                </div>
+
+
+
+                <!-- REASON -->
+
+                <div class="field">
+
+                    <label for="reason">
+                        Reason for Visit
+                    </label>
+
+                    <textarea
+                        id="reason"
+                        name="reason"
+                        rows="5"
+                        placeholder="Briefly describe why you are visiting the clinic..."
+                    ></textarea>
+
+                </div>
+
+
+
+                <!-- SUBMIT -->
+
+                <button
+                    type="submit"
+                    class="submit-btn"
+                >
+                    Confirm Appointment
+                </button>
+
+
+            </form>
+
+
+        </section>
+
+
+
+        <!-- ==========================
+             INFORMATION
+        =========================== -->
+
+        <aside class="info-card">
+
+
+            <h3>
+                Before you book
+            </h3>
+
+
+            <div class="info-item">
+
+                <strong>
+                    Choose your doctor
+                </strong>
+
+                <span>
+                    Select an available doctor based
+                    on their specialization.
+                </span>
+
+            </div>
+
+
+            <div class="info-item">
+
+                <strong>
+                    Select a convenient time
+                </strong>
+
+                <span>
+                    Choose a date and time that works
+                    best for your visit.
+                </span>
+
+            </div>
+
+
+            <div class="info-item">
+
+                <strong>
+                    Arrive prepared
+                </strong>
+
+                <span>
+                    Keep your appointment information
+                    available when you arrive at the clinic.
+                </span>
+
+            </div>
+
+
+            <div class="info-item">
+
+                <strong>
+                    Queue management
+                </strong>
+
+                <span>
+                    Once your appointment is processed,
+                    ClinicQueue can help you follow your
+                    queue status.
+                </span>
+
+            </div>
+
+
+        </aside>
+
+
+    </div>
+
+
+</div>
+
+<!-- =====================================================
+     CLINICQUEUE ACCESSIBILITY
+===================================================== -->
+
+<div class="accessibility-wrapper">
+
+    <div
+        id="accessibilityPanel"
+        class="accessibility-panel"
+    >
+
+        <div class="accessibility-title">
+            Accessibility
+        </div>
+
+
+        <button
+            id="inversionOption"
+            class="accessibility-option"
+            type="button"
+        >
+            <span class="accessibility-icon">◐</span>
+            <span>Color Inversion</span>
+        </button>
+
+
+        <button
+            id="textOption"
+            class="accessibility-option"
+            type="button"
+        >
+            <span class="accessibility-icon">🔠</span>
+            <span>Large Text</span>
+        </button>
+
+
+        <button
+            id="readOption"
+            class="accessibility-option"
+            type="button"
+        >
+            <span class="accessibility-icon">🔊</span>
+            <span>Read Page Aloud</span>
+        </button>
+
+
+        <button
+            id="contrastOption"
+            class="accessibility-option"
+            type="button"
+        >
+            <span class="accessibility-icon">🎨</span>
+            <span>High Contrast</span>
+        </button>
+
+
+        <button
+            id="accessibilityReset"
+            class="accessibility-reset"
+            type="button"
+        >
+            Reset Accessibility
+        </button>
+
+    </div>
+
+
+    <button
+        id="accessibilityToggle"
+        class="accessibility-button"
+        type="button"
+        aria-label="Open accessibility options"
+        title="Accessibility"
+    >
+        ♿
+    </button>
+
+</div>
+
+
+<script
+    src="{{ url_for('static', filename='accessibility.js') }}"
+></script>
+</body>
+
+</html>

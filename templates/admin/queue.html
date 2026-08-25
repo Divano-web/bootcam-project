@@ -1,0 +1,567 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>ClinicQueue | Queue Monitor</title>
+
+    <style>
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #f5f7fb;
+            color: #172033;
+        }
+
+        .layout {
+            display: flex;
+            min-height: 100vh;
+        }
+
+        .sidebar {
+            width: 240px;
+            background: #111827;
+            color: white;
+            padding: 25px 15px;
+            position: fixed;
+            top: 0;
+            bottom: 0;
+        }
+
+        .logo {
+            font-size: 24px;
+            font-weight: bold;
+            margin: 5px 10px;
+        }
+
+        .subtitle {
+            color: #9ca3af;
+            font-size: 12px;
+            margin: 5px 10px 30px;
+        }
+
+        .section {
+            color: #6b7280;
+            font-size: 11px;
+            text-transform: uppercase;
+            margin: 20px 10px 8px;
+        }
+
+        .menu a {
+            display: block;
+            color: #d1d5db;
+            text-decoration: none;
+            padding: 13px 12px;
+            border-radius: 8px;
+            margin: 5px 0;
+            font-size: 14px;
+        }
+
+        .menu a:hover,
+        .menu a.active {
+            background: #2563eb;
+            color: white;
+        }
+
+        .main {
+            margin-left: 240px;
+            width: calc(100% - 240px);
+            padding: 35px;
+        }
+
+        .header {
+            margin-bottom: 25px;
+        }
+
+        .header-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .header h1 {
+            margin: 0 0 7px;
+        }
+
+        .header p {
+            margin: 0;
+            color: #6b7280;
+        }
+
+        .refresh {
+            background: #2563eb;
+            color: white;
+            text-decoration: none;
+            padding: 11px 16px;
+            border-radius: 8px;
+            font-weight: bold;
+            font-size: 14px;
+        }
+
+        .refresh:hover {
+            background: #1d4ed8;
+        }
+
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 15px;
+            margin-bottom: 25px;
+        }
+
+        .stat {
+            background: white;
+            border: 1px solid #e5e7eb;
+            border-radius: 12px;
+            padding: 20px;
+        }
+
+        .stat-label {
+            color: #6b7280;
+            font-size: 13px;
+            margin-bottom: 8px;
+        }
+
+        .stat-number {
+            font-size: 28px;
+            font-weight: bold;
+        }
+
+        .card {
+            background: white;
+            border: 1px solid #e5e7eb;
+            border-radius: 14px;
+            overflow: hidden;
+        }
+
+        .card-header {
+            padding: 22px;
+            border-bottom: 1px solid #e5e7eb;
+        }
+
+        .card-header h2 {
+            margin: 0;
+        }
+
+        .table-container {
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            min-width: 750px;
+        }
+
+        th {
+            background: #f9fafb;
+            text-align: left;
+            padding: 14px 20px;
+            font-size: 11px;
+            color: #6b7280;
+            text-transform: uppercase;
+        }
+
+        td {
+            padding: 16px 20px;
+            border-top: 1px solid #f0f1f3;
+            font-size: 14px;
+        }
+
+        .queue-number {
+            font-size: 21px;
+            font-weight: bold;
+        }
+
+        .status {
+            display: inline-block;
+            padding: 6px 11px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: bold;
+            text-transform: capitalize;
+        }
+
+        .pending,
+        .waiting {
+            background: #fff7ed;
+            color: #c2410c;
+        }
+
+        .called {
+            background: #eff6ff;
+            color: #1d4ed8;
+        }
+
+        .serving {
+            background: #ecfdf5;
+            color: #047857;
+        }
+
+        .completed {
+            background: #f3f4f6;
+            color: #4b5563;
+        }
+
+        .empty {
+            text-align: center;
+            padding: 60px;
+            color: #6b7280;
+        }
+
+        @media (max-width: 900px) {
+
+            .stats {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+        }
+
+        @media (max-width: 700px) {
+
+            .layout {
+                display: block;
+            }
+
+            .sidebar {
+                position: relative;
+                width: 100%;
+            }
+
+            .main {
+                margin-left: 0;
+                width: 100%;
+                padding: 20px;
+            }
+
+            .header-top {
+                align-items: flex-start;
+                flex-direction: column;
+            }
+
+            .stats {
+                grid-template-columns: 1fr;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+<div class="layout">
+
+
+    <!-- SIDEBAR -->
+
+    <aside class="sidebar">
+
+        <div class="logo">
+            ClinicQueue
+        </div>
+
+        <div class="subtitle">
+            Admin Portal
+        </div>
+
+        <div class="section">
+            Main Menu
+        </div>
+
+        <nav class="menu">
+
+            <a href="{{ url_for('admin.dashboard') }}">
+                🏠 Dashboard
+            </a>
+
+            <a href="{{ url_for('admin.doctors') }}">
+                👨‍⚕️ Doctors
+            </a>
+
+            <a href="{{ url_for('admin.patients') }}">
+                👥 Patients
+            </a>
+
+            <a href="{{ url_for('admin.appointments') }}">
+                📅 Appointments
+            </a>
+
+            <a href="{{ url_for('admin.clinics') }}">
+                🏥 Clinics
+            </a>
+
+            <a
+                href="{{ url_for('admin.queue_monitor') }}"
+                class="active"
+            >
+                🎫 Queue
+            </a>
+
+        </nav>
+
+        <div class="section">
+            System
+        </div>
+
+        <nav class="menu">
+
+            <a href="{{ url_for('auth.logout') }}">
+                🚪 Logout
+            </a>
+
+        </nav>
+
+    </aside>
+
+
+    <!-- MAIN -->
+
+    <main class="main">
+
+
+        <div class="header">
+
+            <div class="header-top">
+
+                <div>
+
+                    <h1>
+                        Queue Monitor
+                    </h1>
+
+                    <p>
+                        Monitor patients currently waiting or being served.
+                    </p>
+
+                </div>
+
+                <a
+                    href="{{ url_for('admin.queue_monitor') }}"
+                    class="refresh"
+                >
+                    🔄 Refresh
+                </a>
+
+            </div>
+
+        </div>
+
+
+        <!-- STATISTICS -->
+
+        <div class="stats">
+
+
+            <div class="stat">
+
+                <div class="stat-label">
+                    Total Queue
+                </div>
+
+                <div class="stat-number">
+                    {{ queue_entries|length }}
+                </div>
+
+            </div>
+
+
+            <div class="stat">
+
+                <div class="stat-label">
+                    Waiting
+                </div>
+
+                <div class="stat-number">
+
+                    {{
+                        queue_entries
+                        |selectattr("status", "equalto", "waiting")
+                        |list
+                        |length
+                    }}
+
+                </div>
+
+            </div>
+
+
+            <div class="stat">
+
+                <div class="stat-label">
+                    Called
+                </div>
+
+                <div class="stat-number">
+
+                    {{
+                        queue_entries
+                        |selectattr("status", "equalto", "called")
+                        |list
+                        |length
+                    }}
+
+                </div>
+
+            </div>
+
+
+            <div class="stat">
+
+                <div class="stat-label">
+                    Serving
+                </div>
+
+                <div class="stat-number">
+
+                    {{
+                        queue_entries
+                        |selectattr("status", "equalto", "serving")
+                        |list
+                        |length
+                    }}
+
+                </div>
+
+            </div>
+
+
+        </div>
+
+
+        <!-- QUEUE TABLE -->
+
+        <div class="card">
+
+            <div class="card-header">
+
+                <h2>
+                    Current Queue
+                </h2>
+
+            </div>
+
+
+            {% if queue_entries %}
+
+            <div class="table-container">
+
+                <table>
+
+                    <thead>
+
+                        <tr>
+
+                            <th>
+                                Queue
+                            </th>
+
+                            <th>
+                                Patient
+                            </th>
+
+                            <th>
+                                Clinic
+                            </th>
+
+                            <th>
+                                Appointment
+                            </th>
+
+                            <th>
+                                Status
+                            </th>
+
+                        </tr>
+
+                    </thead>
+
+
+                    <tbody>
+
+                    {% for entry in queue_entries %}
+
+                        <tr>
+
+                            <td>
+
+                                <span class="queue-number">
+                                    Q{{ entry.queue_number }}
+                                </span>
+
+                            </td>
+
+                            <td>
+                                {{ entry.patient_name }}
+                            </td>
+
+                            <td>
+                                {{ entry.clinic_name }}
+                            </td>
+
+                            <td>
+                                #{{ entry.appointment_id }}
+                            </td>
+
+                            <td>
+
+                                <span
+                                    class="status {{ entry.status }}"
+                                >
+                                    {{ entry.status }}
+                                </span>
+
+                            </td>
+
+                        </tr>
+
+                    {% endfor %}
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+            {% else %}
+
+            <div class="empty">
+
+                <h2>
+                    Queue is empty
+                </h2>
+
+                <p>
+                    No patients are currently in the queue.
+                </p>
+
+            </div>
+
+            {% endif %}
+
+
+        </div>
+
+
+    </main>
+
+</div>
+
+</body>
+
+</html>

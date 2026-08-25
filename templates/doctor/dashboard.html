@@ -1,0 +1,925 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>
+        ClinicQueue | Doctor Dashboard
+    </title>
+
+    <style>
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #f5f7fb;
+            color: #172033;
+        }
+
+        .app {
+            display: flex;
+            min-height: 100vh;
+        }
+
+        /* SIDEBAR */
+
+        .sidebar {
+            width: 250px;
+            background: #111827;
+            color: white;
+            padding: 28px 18px;
+            position: fixed;
+            left: 0;
+            top: 0;
+            bottom: 0;
+        }
+
+        .brand {
+            font-size: 24px;
+            font-weight: bold;
+        }
+
+        .subtitle {
+            color: #9ca3af;
+            font-size: 13px;
+            margin-top: 5px;
+            margin-bottom: 35px;
+        }
+
+        /* LANGUAGE */
+
+        .language-selector {
+            margin: 15px 0 25px;
+        }
+
+        .language-selector label {
+            display: block;
+            color: #9ca3af;
+            font-size: 11px;
+            margin-bottom: 7px;
+            text-transform: uppercase;
+        }
+
+        .language-selector select {
+            width: 100%;
+            padding: 9px 10px;
+            border: 1px solid #374151;
+            border-radius: 7px;
+            background: #1f2937;
+            color: white;
+            font-size: 12px;
+            cursor: pointer;
+        }
+
+        .language-selector select:focus {
+            outline: none;
+            border-color: #2563eb;
+        }
+
+        .menu-title {
+            color: #6b7280;
+            font-size: 11px;
+            text-transform: uppercase;
+            margin: 20px 12px 10px;
+        }
+
+        .menu a {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 13px 14px;
+            margin-bottom: 6px;
+            border-radius: 9px;
+            text-decoration: none;
+            color: #d1d5db;
+            font-size: 14px;
+        }
+
+        .menu a:hover,
+        .menu a.active {
+            background: #2563eb;
+            color: white;
+        }
+
+        .logout {
+            position: absolute;
+            bottom: 25px;
+            left: 18px;
+            right: 18px;
+        }
+
+        /* MAIN */
+
+        .main {
+            margin-left: 250px;
+            width: calc(100% - 250px);
+            padding: 30px 35px;
+        }
+
+        .topbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 30px;
+        }
+
+        .welcome h1 {
+            font-size: 28px;
+            margin-bottom: 7px;
+        }
+
+        .welcome p {
+            color: #6b7280;
+        }
+
+        .profile {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            background: white;
+            padding: 9px 15px;
+            border-radius: 30px;
+            border: 1px solid #e5e7eb;
+        }
+
+        .avatar {
+            width: 38px;
+            height: 38px;
+            border-radius: 50%;
+            background: #2563eb;
+            color: white;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-weight: bold;
+        }
+
+        /* STATS */
+
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 18px;
+            margin-bottom: 25px;
+        }
+
+        .stat {
+            background: white;
+            padding: 21px;
+            border-radius: 14px;
+            border: 1px solid #e5e7eb;
+        }
+
+        .stat-icon {
+            font-size: 24px;
+            margin-bottom: 13px;
+        }
+
+        .stat h2 {
+            font-size: 27px;
+            margin-bottom: 5px;
+        }
+
+        .stat p {
+            color: #6b7280;
+            font-size: 13px;
+        }
+
+        /* ACTION */
+
+        .actions {
+            margin-bottom: 25px;
+        }
+
+        .button {
+            display: inline-block;
+            background: #2563eb;
+            color: white;
+            padding: 12px 18px;
+            border-radius: 8px;
+            text-decoration: none;
+            border: none;
+            cursor: pointer;
+            font-weight: bold;
+        }
+
+        /* CONTENT */
+
+        .content {
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: 22px;
+        }
+
+        .card {
+            background: white;
+            border: 1px solid #e5e7eb;
+            border-radius: 14px;
+            padding: 23px;
+        }
+
+        .card-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+
+        .card-header h2 {
+            font-size: 18px;
+        }
+
+        /* APPOINTMENTS */
+
+        .appointment {
+            border: 1px solid #e5e7eb;
+            border-radius: 10px;
+            padding: 16px;
+            margin-bottom: 12px;
+        }
+
+        .appointment-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .patient {
+            display: flex;
+            gap: 12px;
+            align-items: center;
+        }
+
+        .patient-icon {
+            width: 42px;
+            height: 42px;
+            border-radius: 10px;
+            background: #eff6ff;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .patient h3 {
+            font-size: 14px;
+        }
+
+        .patient p {
+            color: #6b7280;
+            font-size: 12px;
+            margin-top: 4px;
+        }
+
+        .status {
+            padding: 6px 10px;
+            border-radius: 20px;
+            font-size: 10px;
+            font-weight: bold;
+        }
+
+        .pending {
+            background: #fff7ed;
+            color: #c2410c;
+        }
+
+        .confirmed {
+            background: #dcfce7;
+            color: #166534;
+        }
+
+        .completed {
+            background: #e0e7ff;
+            color: #3730a3;
+        }
+
+        .appointment-info {
+            margin-top: 14px;
+            display: flex;
+            gap: 25px;
+            color: #6b7280;
+            font-size: 12px;
+        }
+
+        /* QUEUE */
+
+        .queue-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 14px;
+            border: 1px solid #e5e7eb;
+            border-radius: 10px;
+            margin-bottom: 10px;
+        }
+
+        .queue-number {
+            font-weight: bold;
+            color: #2563eb;
+            font-size: 18px;
+        }
+
+        .queue-patient {
+            font-size: 13px;
+        }
+
+        .queue-status {
+            font-size: 10px;
+            font-weight: bold;
+            text-transform: uppercase;
+        }
+
+        .empty {
+            color: #6b7280;
+            padding: 20px 0;
+            text-align: center;
+        }
+
+        /* MOBILE */
+
+        @media (max-width: 1000px) {
+
+            .stats {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .content {
+                grid-template-columns: 1fr;
+            }
+
+        }
+
+        @media (max-width: 700px) {
+
+            .app {
+                display: block;
+            }
+
+            .sidebar {
+                position: relative;
+                width: 100%;
+            }
+
+            .main {
+                margin-left: 0;
+                width: 100%;
+                padding: 20px;
+            }
+
+            .stats {
+                grid-template-columns: 1fr;
+            }
+
+            .topbar {
+                align-items: flex-start;
+                gap: 15px;
+            }
+
+            .logout {
+                position: static;
+                margin-top: 20px;
+            }
+
+        }
+
+    </style>
+    <link
+    rel="stylesheet"
+    href="{{ url_for('static', filename='accessibility.css') }}"
+>
+
+</head>
+
+
+<body>
+
+<div class="app">
+
+
+    <!-- SIDEBAR -->
+
+    <aside class="sidebar">
+
+        <div class="brand">
+            ClinicQueue
+        </div>
+
+
+        <!-- LANGUAGE SELECTOR -->
+
+        <div class="language-selector">
+
+            <form
+                method="POST"
+                action="{{ url_for('auth.change_language') }}"
+            >
+
+                <label for="language">
+                    {{ t["language"] }}
+                </label>
+
+                <select
+                    id="language"
+                    name="language"
+                    onchange="this.form.submit()"
+                >
+
+                    <option
+                        value="English"
+                        {% if session.get('language', 'English') == 'English' %}selected{% endif %}
+                    >
+                        🇬🇧 English
+                    </option>
+
+                    <option
+                        value="French"
+                        {% if session.get('language') == 'French' %}selected{% endif %}
+                    >
+                        🇫🇷 Français
+                    </option>
+
+                    <option
+                        value="Pidgin"
+                        {% if session.get('language') == 'Pidgin' %}selected{% endif %}
+                    >
+                        🇨🇲 Pidgin English
+                    </option>
+
+                </select>
+
+            </form>
+
+        </div>
+
+
+        <div class="subtitle">
+            {{ t["doctor_portal"] }}
+        </div>
+
+
+        <div class="menu-title">
+            {{ t["main_menu"] }}
+        </div>
+
+
+        <nav class="menu">
+
+            <a
+                href="{{ url_for('doctor.dashboard') }}"
+                class="active"
+            >
+                🏠 {{ t["dashboard"] }}
+            </a>
+
+            <a href="{{ url_for('doctor_queue.queue_home') }}">
+                🎫 {{ t["doctor_queue"] }}
+            </a>
+
+            <a href="#">
+                📅 {{ t["appointments"] }}
+            </a>
+
+            <a href="#">
+                👥 {{ t["patient"] }}
+            </a>
+
+            <a href="#">
+                📋 {{ t["clinical_queue_management"] }}
+            </a>
+
+        </nav>
+
+
+        <div class="menu-title">
+            {{ t["account"] }}
+        </div>
+
+
+        <nav class="menu">
+
+            <a href="#">
+                👤 {{ t["profile"] }}
+            </a>
+
+            <a href="#">
+                ⚙ {{ t["settings"] }}
+            </a>
+
+        </nav>
+
+
+        <div class="logout">
+
+            <nav class="menu">
+
+                <a href="{{ url_for('auth.logout') }}">
+                    🚪 {{ t["logout"] }}
+                </a>
+
+            </nav>
+
+        </div>
+
+    </aside>
+
+
+    <!-- MAIN -->
+
+    <main class="main">
+
+
+        <!-- TOPBAR -->
+
+        <div class="topbar">
+
+            <div class="welcome">
+
+                <h1>
+                    {{ t["good_day"] }}, Dr. {{ doctor.full_name }} 👋
+                </h1>
+
+                <p>
+                    {{ t["clinic_overview"] }}
+                </p>
+
+            </div>
+
+
+            <div class="profile">
+
+                <div class="avatar">
+                    {{ doctor.full_name[0]|upper }}
+                </div>
+
+                <span>
+                    Dr. {{ doctor.full_name }}
+                </span>
+
+            </div>
+
+        </div>
+
+
+        <!-- STATISTICS -->
+
+        <div class="stats">
+
+            <div class="stat">
+
+                <div class="stat-icon">
+                    📅
+                </div>
+
+                <h2>
+                    {{ total_appointments }}
+                </h2>
+
+                <p>
+                    {{ t["total_appointments"] }}
+                </p>
+
+            </div>
+
+
+            <div class="stat">
+
+                <div class="stat-icon">
+                    🟠
+                </div>
+
+                <h2>
+                    {{ pending_count }}
+                </h2>
+
+                <p>
+                    {{ t["pending"] }}
+                </p>
+
+            </div>
+
+
+            <div class="stat">
+
+                <div class="stat-icon">
+                    🟢
+                </div>
+
+                <h2>
+                    {{ confirmed_count }}
+                </h2>
+
+                <p>
+                    {{ t["confirmed"] }}
+                </p>
+
+            </div>
+
+
+            <div class="stat">
+
+                <div class="stat-icon">
+                    ✅
+                </div>
+
+                <h2>
+                    {{ completed_count }}
+                </h2>
+
+                <p>
+                    {{ t["completed"] }}
+                </p>
+
+            </div>
+
+        </div>
+
+
+        <!-- QUEUE BUTTON -->
+
+        <div class="actions">
+
+            <a
+                class="button"
+                href="{{ url_for('doctor_queue.queue_home') }}"
+            >
+                🎫 {{ t["open_patient_queue"] }}
+            </a>
+
+        </div>
+
+
+        <!-- CONTENT -->
+
+        <div class="content">
+
+
+            <!-- APPOINTMENTS -->
+
+            <div class="card">
+
+                <div class="card-header">
+
+                    <h2>
+                        {{ t["appointments_title"] }}
+                    </h2>
+
+                </div>
+
+
+                {% if appointments %}
+
+                    {% for appointment in appointments %}
+
+                        <div class="appointment">
+
+                            <div class="appointment-top">
+
+                                <div class="patient">
+
+                                    <div class="patient-icon">
+                                        👤
+                                    </div>
+
+                                    <div>
+
+                                        <h3>
+                                            {{ appointment.patient_name }}
+                                        </h3>
+
+                                        <p>
+                                            {{ appointment.reason or t["general_medicine"] }}
+                                        </p>
+
+                                    </div>
+
+                                </div>
+
+
+                                <span
+                                    class="status {{ appointment.status }}"
+                                >
+                                    {% if appointment.status == "confirmed" %}
+                                        {{ t["confirmed"] }}
+                                    {% elif appointment.status == "pending" %}
+                                        {{ t["pending"] }}
+                                    {% elif appointment.status == "completed" %}
+                                        {{ t["completed"] }}
+                                    {% else %}
+                                        {{ appointment.status|upper }}
+                                    {% endif %}
+                                </span>
+
+                            </div>
+
+
+                            <div class="appointment-info">
+
+                                <span>
+                                    📅
+                                    {{ appointment.appointment_date }}
+                                </span>
+
+                                <span>
+                                    🕐
+                                    {{ appointment.appointment_time }}
+                                </span>
+
+                            </div>
+
+                        </div>
+
+                    {% endfor %}
+
+                {% else %}
+
+                    <div class="empty">
+                        {{ t["no_appointments"] }}
+                    </div>
+
+                {% endif %}
+
+            </div>
+
+
+            <!-- QUEUE -->
+
+            <div class="card">
+
+                <div class="card-header">
+
+                    <h2>
+                        {{ t["live_queue"] }}
+                    </h2>
+
+                </div>
+
+
+                {% if queue_entries %}
+
+                    {% for patient in queue_entries %}
+
+                        <div class="queue-item">
+
+                            <div>
+
+                                <div class="queue-number">
+                                    Q{{ "%03d"|format(patient.queue_number) }}
+                                </div>
+
+                                <div class="queue-patient">
+                                    {{ patient.patient_name }}
+                                </div>
+
+                            </div>
+
+
+                            <div class="queue-status">
+
+                                {% if patient.status == "waiting" %}
+
+                                    {{ t["waiting"] }}
+
+                                {% elif patient.status == "called" %}
+
+                                    {{ t["called"] }}
+
+                                {% elif patient.status == "serving" %}
+
+                                    {{ t["serving"] }}
+
+                                {% else %}
+
+                                    {{ patient.status }}
+
+                                {% endif %}
+
+                            </div>
+
+                        </div>
+
+                    {% endfor %}
+
+                {% else %}
+
+                    <div class="empty">
+
+                        {{ t["no_patients_queue"] }}
+
+                    </div>
+
+                {% endif %}
+
+
+                <a
+                    class="button"
+                    href="{{ url_for('doctor_queue.queue_home') }}"
+                    style="width:100%; text-align:center; margin-top:10px;"
+                >
+                    {{ t["manage_queue"] }}
+                </a>
+
+            </div>
+
+
+        </div>
+
+    </main>
+
+</div>
+<!-- =====================================================
+     CLINICQUEUE ACCESSIBILITY
+===================================================== -->
+
+<div class="accessibility-wrapper">
+
+    <div
+        id="accessibilityPanel"
+        class="accessibility-panel"
+    >
+
+        <div class="accessibility-title">
+            Accessibility
+        </div>
+
+
+        <button
+            id="inversionOption"
+            class="accessibility-option"
+            type="button"
+        >
+            <span class="accessibility-icon">◐</span>
+            <span>Color Inversion</span>
+        </button>
+
+
+        <button
+            id="textOption"
+            class="accessibility-option"
+            type="button"
+        >
+            <span class="accessibility-icon">🔠</span>
+            <span>Large Text</span>
+        </button>
+
+
+        <button
+            id="readOption"
+            class="accessibility-option"
+            type="button"
+        >
+            <span class="accessibility-icon">🔊</span>
+            <span>Read Page Aloud</span>
+        </button>
+
+
+        <button
+            id="contrastOption"
+            class="accessibility-option"
+            type="button"
+        >
+            <span class="accessibility-icon">🎨</span>
+            <span>High Contrast</span>
+        </button>
+
+
+        <button
+            id="accessibilityReset"
+            class="accessibility-reset"
+            type="button"
+        >
+            Reset Accessibility
+        </button>
+
+    </div>
+
+
+    <button
+        id="accessibilityToggle"
+        class="accessibility-button"
+        type="button"
+        aria-label="Open accessibility options"
+        title="Accessibility"
+    >
+        ♿
+    </button>
+
+</div>
+
+
+<script
+    src="{{ url_for('static', filename='accessibility.js') }}"
+></script>
+</body>
+
+</html>

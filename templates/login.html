@@ -1,0 +1,843 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>Login | ClinicQueue</title>
+
+    <style>
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            min-height: 100vh;
+
+            font-family:
+                Arial,
+                Helvetica,
+                sans-serif;
+
+            background: #f3f7f6;
+
+            color: #172033;
+
+            display: flex;
+            align-items: center;
+            justify-content: center;
+
+            padding: 25px;
+        }
+
+
+        /* =========================
+           MAIN CARD
+        ========================== */
+
+        .login-card {
+            width: 100%;
+            max-width: 1050px;
+            min-height: 650px;
+
+            background: white;
+
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+
+            overflow: hidden;
+
+            border-radius: 20px;
+
+            box-shadow:
+                0 20px 60px rgba(0, 0, 0, 0.12);
+        }
+
+
+        /* =========================
+           LEFT IMAGE
+        ========================== */
+
+        .medical-image {
+
+            position: relative;
+
+            background-image:
+                linear-gradient(
+                    rgba(5, 65, 61, 0.50),
+                    rgba(5, 65, 61, 0.78)
+                ),
+                url("https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?auto=format&fit=crop&w=1200&q=85");
+
+            background-size: cover;
+
+            background-position: center;
+
+            display: flex;
+
+            align-items: flex-end;
+
+            padding: 45px;
+        }
+
+
+        .image-text {
+            color: white;
+            max-width: 430px;
+        }
+
+
+        .logo {
+            font-size: 23px;
+            font-weight: bold;
+
+            margin-bottom: 35px;
+        }
+
+
+        .image-text h1 {
+
+            font-size: 42px;
+
+            line-height: 1.1;
+
+            margin-bottom: 18px;
+        }
+
+
+        .image-text p {
+
+            font-size: 15px;
+
+            line-height: 1.7;
+
+            color: #d9efec;
+        }
+
+
+        /* =========================
+           RIGHT LOGIN SECTION
+        ========================== */
+
+        .login-section {
+
+            padding: 55px 65px;
+
+            display: flex;
+
+            flex-direction: column;
+
+            justify-content: center;
+        }
+
+
+        .small-title {
+
+            color: #0f766e;
+
+            font-size: 12px;
+
+            font-weight: bold;
+
+            text-transform: uppercase;
+
+            letter-spacing: 1.5px;
+
+            margin-bottom: 10px;
+        }
+
+
+        .login-section h2 {
+
+            font-size: 34px;
+
+            margin-bottom: 10px;
+        }
+
+
+        .subtitle {
+
+            color: #64748b;
+
+            font-size: 14px;
+
+            margin-bottom: 27px;
+
+            line-height: 1.6;
+        }
+
+
+        /* =========================
+           FLASH MESSAGES
+        ========================== */
+
+        .messages {
+            margin-bottom: 20px;
+        }
+
+
+        .message {
+
+            padding: 12px;
+
+            border-radius: 8px;
+
+            background: #fff7ed;
+
+            border: 1px solid #fed7aa;
+
+            color: #9a3412;
+
+            font-size: 13px;
+
+            margin-bottom: 8px;
+        }
+
+
+        /* =========================
+           FORM
+        ========================== */
+
+        form {
+
+            display: flex;
+
+            flex-direction: column;
+
+            gap: 18px;
+        }
+
+
+        .form-group {
+
+            display: flex;
+
+            flex-direction: column;
+
+            gap: 8px;
+        }
+
+
+        label {
+
+            font-size: 13px;
+
+            font-weight: bold;
+
+            color: #334155;
+        }
+
+
+        input,
+        select {
+
+            width: 100%;
+
+            height: 50px;
+
+            padding: 0 14px;
+
+            border: 1px solid #d6dde4;
+
+            border-radius: 9px;
+
+            font-size: 14px;
+
+            outline: none;
+
+            background: white;
+
+            color: #172033;
+
+            transition: 0.2s;
+        }
+
+
+        input:focus,
+        select:focus {
+
+            border-color: #0f766e;
+
+            box-shadow:
+                0 0 0 3px rgba(15, 118, 110, 0.10);
+        }
+
+
+        input::placeholder {
+            color: #a0a8b2;
+        }
+
+
+        /* =========================
+           ACCOUNT TYPE
+        ========================== */
+
+        .account-types {
+
+            display: grid;
+
+            grid-template-columns: 1fr 1fr;
+
+            gap: 12px;
+        }
+
+
+        .account-option {
+
+            position: relative;
+        }
+
+
+        .account-option input {
+
+            position: absolute;
+
+            opacity: 0;
+
+            pointer-events: none;
+        }
+
+
+        .account-label {
+
+            height: 52px;
+
+            border: 1px solid #d6dde4;
+
+            border-radius: 9px;
+
+            display: flex;
+
+            align-items: center;
+
+            justify-content: center;
+
+            cursor: pointer;
+
+            font-size: 14px;
+
+            font-weight: bold;
+
+            color: #475569;
+
+            transition: 0.2s;
+
+            background: white;
+        }
+
+
+        .account-label:hover {
+
+            border-color: #0f766e;
+
+            color: #0f766e;
+        }
+
+
+        .account-option input:checked + .account-label {
+
+            background: #0f766e;
+
+            color: white;
+
+            border-color: #0f766e;
+
+            box-shadow:
+                0 6px 16px rgba(15, 118, 110, 0.18);
+        }
+
+
+        /* =========================
+           LOGIN BUTTON
+        ========================== */
+
+        button {
+
+            height: 50px;
+
+            border: none;
+
+            border-radius: 9px;
+
+            background: #0f766e;
+
+            color: white;
+
+            font-size: 14px;
+
+            font-weight: bold;
+
+            cursor: pointer;
+
+            transition: 0.2s;
+
+            margin-top: 4px;
+        }
+
+
+        button:hover {
+
+            background: #115e59;
+
+            transform: translateY(-1px);
+
+            box-shadow:
+                0 8px 20px rgba(15, 118, 110, 0.18);
+        }
+
+
+        /* =========================
+           REGISTER
+        ========================== */
+
+        .register {
+
+            text-align: center;
+
+            margin-top: 23px;
+
+            color: #64748b;
+
+            font-size: 13px;
+        }
+
+
+        .register a {
+
+            color: #0f766e;
+
+            font-weight: bold;
+
+            text-decoration: none;
+        }
+
+
+        .register a:hover {
+            text-decoration: underline;
+        }
+
+
+        /* =========================
+           HOME
+        ========================== */
+
+        .home-link {
+
+            text-align: center;
+
+            margin-top: 17px;
+        }
+
+
+        .home-link a {
+
+            color: #94a3b8;
+
+            font-size: 12px;
+
+            text-decoration: none;
+        }
+
+
+        .home-link a:hover {
+            color: #0f766e;
+        }
+
+
+        /* =========================
+           MOBILE
+        ========================== */
+
+        @media (max-width: 800px) {
+
+            body {
+                padding: 0;
+            }
+
+
+            .login-card {
+
+                min-height: 100vh;
+
+                border-radius: 0;
+
+                grid-template-columns: 1fr;
+            }
+
+
+            .medical-image {
+
+                min-height: 300px;
+
+                padding: 30px;
+            }
+
+
+            .image-text h1 {
+                font-size: 32px;
+            }
+
+
+            .login-section {
+                padding: 40px 30px;
+            }
+        }
+
+
+        @media (max-width: 450px) {
+
+            .medical-image {
+                min-height: 250px;
+            }
+
+
+            .login-section {
+                padding: 35px 22px;
+            }
+
+
+            .login-section h2 {
+                font-size: 28px;
+            }
+
+
+            .account-types {
+                grid-template-columns: 1fr;
+            }
+        }
+
+    </style>
+    <link
+    rel="stylesheet"
+    href="{{ url_for('static', filename='accessibility.css') }}"
+>
+
+</head>
+
+
+<body>
+
+
+<div class="login-card">
+
+
+    <!-- =========================
+         MEDICAL IMAGE
+    ========================== -->
+
+    <section class="medical-image">
+
+        <div class="image-text">
+
+            <div class="logo">
+                ClinicQueue
+            </div>
+
+
+            <h1>
+                Welcome back.
+                Your healthcare starts here.
+            </h1>
+
+
+            <p>
+                Manage your appointments, monitor your
+                queue and stay connected with your
+                healthcare team from one simple platform.
+            </p>
+
+        </div>
+
+    </section>
+
+
+
+    <!-- =========================
+         LOGIN
+    ========================== -->
+
+    <section class="login-section">
+
+
+        <div class="small-title">
+            Secure Access
+        </div>
+
+
+        <h2>
+            Sign in
+        </h2>
+
+
+        <p class="subtitle">
+            Select your account type and enter your
+            login information to continue.
+        </p>
+
+
+        <!-- FLASH MESSAGES -->
+
+        {% with messages = get_flashed_messages() %}
+
+            {% if messages %}
+
+                <div class="messages">
+
+                    {% for message in messages %}
+
+                        <div class="message">
+                            {{ message }}
+                        </div>
+
+                    {% endfor %}
+
+                </div>
+
+            {% endif %}
+
+        {% endwith %}
+
+
+
+        <!-- LOGIN FORM -->
+
+        <form method="POST">
+
+
+            <!-- ACCOUNT TYPE -->
+
+            <div class="form-group">
+
+                <label>
+                    Login As
+                </label>
+
+
+                <div class="account-types">
+
+
+                    <div class="account-option">
+
+                        <input
+                            type="radio"
+                            id="patient"
+                            name="role"
+                            value="patient"
+                            required
+                        >
+
+                        <label
+                            for="patient"
+                            class="account-label"
+                        >
+                            Patient
+                        </label>
+
+                    </div>
+
+
+
+                    <div class="account-option">
+
+                        <input
+                            type="radio"
+                            id="doctor"
+                            name="role"
+                            value="doctor"
+                            required
+                        >
+
+                        <label
+                            for="doctor"
+                            class="account-label"
+                        >
+                            Doctor
+                        </label>
+
+                    </div>
+
+
+                </div>
+
+            </div>
+
+
+
+            <!-- EMAIL -->
+
+            <div class="form-group">
+
+                <label for="email">
+                    Email Address
+                </label>
+
+                <input
+                    type="email"
+                    id="email"
+                    name="email"
+                    placeholder="Enter your email"
+                    autocomplete="email"
+                    required
+                >
+
+            </div>
+
+
+
+            <!-- PASSWORD -->
+
+            <div class="form-group">
+
+                <label for="password">
+                    Password
+                </label>
+
+                <input
+                    type="password"
+                    id="password"
+                    name="password"
+                    placeholder="Enter your password"
+                    autocomplete="current-password"
+                    required
+                >
+
+            </div>
+
+
+
+            <!-- LOGIN -->
+
+            <button type="submit">
+                Sign In
+            </button>
+
+
+        </form>
+
+
+
+        <!-- REGISTER -->
+
+        <div class="register">
+
+            Don't have an account?
+
+            <a href="/register">
+                Create an account
+            </a>
+
+        </div>
+
+
+
+        <!-- HOME -->
+
+        <div class="home-link">
+
+            <a href="/">
+                ← Back to ClinicQueue
+            </a>
+
+        </div>
+
+
+    </section>
+
+
+</div>
+<!-- =====================================================
+     CLINICQUEUE ACCESSIBILITY
+===================================================== -->
+
+<div class="accessibility-wrapper">
+
+    <div
+        id="accessibilityPanel"
+        class="accessibility-panel"
+    >
+
+        <div class="accessibility-title">
+            Accessibility
+        </div>
+
+
+        <button
+            id="inversionOption"
+            class="accessibility-option"
+            type="button"
+        >
+            <span class="accessibility-icon">◐</span>
+            <span>Color Inversion</span>
+        </button>
+
+
+        <button
+            id="textOption"
+            class="accessibility-option"
+            type="button"
+        >
+            <span class="accessibility-icon">🔠</span>
+            <span>Large Text</span>
+        </button>
+
+
+        <button
+            id="readOption"
+            class="accessibility-option"
+            type="button"
+        >
+            <span class="accessibility-icon">🔊</span>
+            <span>Read Page Aloud</span>
+        </button>
+
+
+        <button
+            id="contrastOption"
+            class="accessibility-option"
+            type="button"
+        >
+            <span class="accessibility-icon">🎨</span>
+            <span>High Contrast</span>
+        </button>
+
+
+        <button
+            id="accessibilityReset"
+            class="accessibility-reset"
+            type="button"
+        >
+            Reset Accessibility
+        </button>
+
+    </div>
+
+
+    <button
+        id="accessibilityToggle"
+        class="accessibility-button"
+        type="button"
+        aria-label="Open accessibility options"
+        title="Accessibility"
+    >
+        ♿
+    </button>
+
+</div>
+
+
+<script
+    src="{{ url_for('static', filename='accessibility.js') }}"
+></script>
+
+
+</body>
+
+</html>

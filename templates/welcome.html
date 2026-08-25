@@ -1,0 +1,2760 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>ClinicQueue | Modern Healthcare, Less Waiting</title>
+
+    <meta
+        name="description"
+        content="ClinicQueue makes clinic appointments and patient queues simple, organized and stress-free."
+    >
+
+    <style>
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family:
+                Inter,
+                -apple-system,
+                BlinkMacSystemFont,
+                "Segoe UI",
+                Arial,
+                sans-serif;
+
+            background: #ffffff;
+            color: #172033;
+            line-height: 1.6;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        img {
+            display: block;
+            width: 100%;
+        }
+
+
+        /* =========================================
+           NAVIGATION
+        ========================================= */
+
+        .navbar {
+            width: 100%;
+            height: 78px;
+
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+
+            padding: 0 6%;
+
+            background: rgba(255, 255, 255, 0.96);
+
+            border-bottom: 1px solid #edf0f4;
+
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+
+            backdrop-filter: blur(12px);
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 11px;
+        }
+
+        .brand-mark {
+            width: 42px;
+            height: 42px;
+
+            border-radius: 12px;
+
+            background: #0f766e;
+
+            display: flex;
+            align-items: center;
+            justify-content: center;
+
+            color: white;
+
+            font-size: 21px;
+            font-weight: 800;
+        }
+
+        .brand-text {
+            font-size: 21px;
+            font-weight: 800;
+            letter-spacing: -0.5px;
+        }
+
+        .brand-text span {
+            color: #0f766e;
+        }
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 32px;
+        }
+
+        .nav-links a {
+            color: #4b5563;
+            font-size: 14px;
+            font-weight: 600;
+            transition: 0.2s;
+        }
+
+        .nav-links a:hover {
+            color: #0f766e;
+        }
+
+        .nav-actions {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .login-btn {
+            padding: 10px 18px;
+            border-radius: 8px;
+            color: #0f766e;
+            font-weight: 700;
+            font-size: 14px;
+        }
+
+        .register-btn {
+            padding: 11px 18px;
+            background: #0f766e;
+            color: white;
+            border-radius: 8px;
+            font-size: 14px;
+            font-weight: 700;
+            transition: 0.2s;
+        }
+
+        .register-btn:hover {
+            background: #115e59;
+            transform: translateY(-1px);
+        }
+
+
+        /* =========================================
+           HERO
+        ========================================= */
+
+        .hero {
+            min-height: 680px;
+
+            display: grid;
+            grid-template-columns: 1.05fr 0.95fr;
+
+            align-items: center;
+
+            gap: 70px;
+
+            padding: 70px 6% 90px;
+
+            background:
+                linear-gradient(
+                    135deg,
+                    #f0fdfa 0%,
+                    #ffffff 55%,
+                    #f8fafc 100%
+                );
+        }
+
+        .hero-content {
+            max-width: 650px;
+        }
+
+        .eyebrow {
+            display: inline-flex;
+            align-items: center;
+
+            padding: 7px 13px;
+
+            border-radius: 30px;
+
+            background: #ccfbf1;
+            color: #115e59;
+
+            font-size: 12px;
+            font-weight: 800;
+
+            text-transform: uppercase;
+            letter-spacing: 1px;
+
+            margin-bottom: 20px;
+        }
+
+        .hero h1 {
+            font-size: clamp(42px, 5vw, 68px);
+            line-height: 1.06;
+
+            letter-spacing: -2.5px;
+
+            margin-bottom: 24px;
+
+            color: #111827;
+        }
+
+        .hero h1 span {
+            color: #0f766e;
+        }
+
+        .hero-description {
+            max-width: 570px;
+
+            font-size: 18px;
+            color: #64748b;
+
+            margin-bottom: 32px;
+        }
+
+        .hero-buttons {
+            display: flex;
+            align-items: center;
+            gap: 13px;
+            flex-wrap: wrap;
+        }
+
+        .primary-btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+
+            padding: 14px 23px;
+
+            background: #0f766e;
+            color: white;
+
+            border-radius: 9px;
+
+            font-size: 14px;
+            font-weight: 800;
+
+            transition: 0.2s;
+        }
+
+        .primary-btn:hover {
+            background: #115e59;
+            transform: translateY(-2px);
+        }
+
+        .secondary-btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+
+            padding: 14px 23px;
+
+            background: white;
+            color: #172033;
+
+            border: 1px solid #d9e0e7;
+
+            border-radius: 9px;
+
+            font-size: 14px;
+            font-weight: 700;
+
+            transition: 0.2s;
+        }
+
+        .secondary-btn:hover {
+            border-color: #0f766e;
+            color: #0f766e;
+        }
+
+        .hero-note {
+            margin-top: 26px;
+
+            display: flex;
+            align-items: center;
+            gap: 9px;
+
+            font-size: 13px;
+            color: #64748b;
+        }
+
+        .hero-note-dot {
+            width: 8px;
+            height: 8px;
+
+            background: #10b981;
+
+            border-radius: 50%;
+        }
+
+
+        /* =========================================
+           HERO IMAGE
+        ========================================= */
+
+        .hero-image-wrapper {
+            position: relative;
+        }
+
+        .hero-image {
+            height: 530px;
+
+            object-fit: cover;
+
+            border-radius: 22px;
+
+            box-shadow:
+                0 25px 60px rgba(15, 23, 42, 0.16);
+        }
+
+        .image-card {
+            position: absolute;
+
+            bottom: 28px;
+            left: -30px;
+
+            background: white;
+
+            padding: 18px 20px;
+
+            border-radius: 13px;
+
+            box-shadow:
+                0 15px 40px rgba(15, 23, 42, 0.14);
+
+            min-width: 215px;
+        }
+
+        .image-card-title {
+            font-size: 13px;
+            font-weight: 800;
+            color: #172033;
+        }
+
+        .image-card-text {
+            font-size: 12px;
+            color: #64748b;
+            margin-top: 3px;
+        }
+
+
+        /* =========================================
+           STATS
+        ========================================= */
+
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+
+            max-width: 1100px;
+
+            margin: -38px auto 0;
+
+            position: relative;
+            z-index: 5;
+
+            background: white;
+
+            border: 1px solid #e7ebef;
+
+            border-radius: 15px;
+
+            box-shadow:
+                0 15px 40px rgba(15, 23, 42, 0.07);
+        }
+
+        .stat {
+            padding: 26px 30px;
+
+            text-align: center;
+
+            border-right: 1px solid #edf0f4;
+        }
+
+        .stat:last-child {
+            border-right: none;
+        }
+
+        .stat-number {
+            font-size: 27px;
+            font-weight: 800;
+            color: #0f766e;
+        }
+
+        .stat-label {
+            font-size: 13px;
+            color: #64748b;
+            margin-top: 2px;
+        }
+
+
+        /* =========================================
+           GENERAL SECTIONS
+        ========================================= */
+
+        section {
+            padding: 100px 6%;
+        }
+
+        .section-heading {
+            max-width: 650px;
+            margin: 0 auto 55px;
+
+            text-align: center;
+        }
+
+        .section-label {
+            color: #0f766e;
+
+            font-size: 12px;
+            font-weight: 800;
+
+            text-transform: uppercase;
+
+            letter-spacing: 1.5px;
+
+            margin-bottom: 10px;
+        }
+
+        .section-heading h2 {
+            font-size: 38px;
+            line-height: 1.15;
+
+            letter-spacing: -1.3px;
+
+            margin-bottom: 15px;
+        }
+
+        .section-heading p {
+            color: #64748b;
+            font-size: 16px;
+        }
+
+
+        /* =========================================
+           WHY CHOOSE US
+        ========================================= */
+
+        .why-section {
+            background: white;
+        }
+
+        .why-grid {
+            max-width: 1120px;
+
+            margin: auto;
+
+            display: grid;
+
+            grid-template-columns: repeat(3, 1fr);
+
+            gap: 20px;
+        }
+
+        .why-card {
+            padding: 30px;
+
+            border: 1px solid #e7ebef;
+
+            border-radius: 14px;
+
+            background: white;
+
+            transition: 0.25s;
+        }
+
+        .why-card:hover {
+            transform: translateY(-5px);
+
+            box-shadow:
+                0 18px 45px rgba(15, 23, 42, 0.08);
+
+            border-color: #cbd5e1;
+        }
+
+        .why-number {
+            color: #0f766e;
+
+            font-size: 13px;
+
+            font-weight: 800;
+
+            margin-bottom: 20px;
+        }
+
+        .why-card h3 {
+            font-size: 19px;
+            margin-bottom: 10px;
+        }
+
+        .why-card p {
+            color: #64748b;
+            font-size: 14px;
+        }
+
+
+        /* =========================================
+           SERVICES
+        ========================================= */
+
+        .services-section {
+            background: #f8fafc;
+        }
+
+        .services-grid {
+            max-width: 1120px;
+
+            margin: auto;
+
+            display: grid;
+
+            grid-template-columns: repeat(3, 1fr);
+
+            gap: 20px;
+        }
+
+        .service {
+            background: white;
+
+            border: 1px solid #e7ebef;
+
+            padding: 30px;
+
+            border-radius: 14px;
+        }
+
+        .service h3 {
+            margin-bottom: 9px;
+            font-size: 18px;
+        }
+
+        .service p {
+            color: #64748b;
+            font-size: 14px;
+        }
+
+        .service-link {
+            display: inline-block;
+
+            margin-top: 18px;
+
+            color: #0f766e;
+
+            font-size: 13px;
+
+            font-weight: 800;
+        }
+
+
+        /* =========================================
+           DOCTORS
+        ========================================= */
+
+        .doctors-grid {
+            max-width: 1120px;
+
+            margin: auto;
+
+            display: grid;
+
+            grid-template-columns: repeat(3, 1fr);
+
+            gap: 22px;
+        }
+
+        .doctor-card {
+            border: 1px solid #e7ebef;
+
+            border-radius: 15px;
+
+            overflow: hidden;
+
+            background: white;
+        }
+
+        .doctor-image {
+            height: 270px;
+
+            object-fit: cover;
+        }
+
+        .doctor-info {
+            padding: 22px;
+        }
+
+        .doctor-name {
+            font-size: 18px;
+            font-weight: 800;
+        }
+
+        .doctor-specialty {
+            color: #0f766e;
+
+            font-size: 13px;
+
+            font-weight: 700;
+
+            margin-top: 3px;
+        }
+
+        .doctor-description {
+            color: #64748b;
+
+            font-size: 13px;
+
+            margin-top: 12px;
+        }
+
+
+        /* =========================================
+           REVIEWS
+        ========================================= */
+
+        .reviews-section {
+            background: #f8fafc;
+        }
+
+        .reviews-grid {
+            max-width: 1120px;
+
+            margin: auto;
+
+            display: grid;
+
+            grid-template-columns: repeat(3, 1fr);
+
+            gap: 20px;
+        }
+
+        .review {
+            background: white;
+
+            border: 1px solid #e7ebef;
+
+            border-radius: 14px;
+
+            padding: 28px;
+        }
+
+        .stars {
+            color: #d97706;
+
+            letter-spacing: 2px;
+
+            font-size: 13px;
+
+            margin-bottom: 15px;
+        }
+
+        .review-text {
+            color: #374151;
+
+            font-size: 14px;
+
+            line-height: 1.7;
+
+            margin-bottom: 20px;
+        }
+
+        .review-author {
+            font-size: 13px;
+            font-weight: 800;
+        }
+
+        .review-role {
+            font-size: 12px;
+            color: #64748b;
+        }
+
+
+        /* =========================================
+           CTA
+        ========================================= */
+
+        .cta {
+            max-width: 1120px;
+
+            margin: 0 auto;
+
+            border-radius: 22px;
+
+            padding: 70px 60px;
+
+            background:
+                linear-gradient(
+                    135deg,
+                    #115e59,
+                    #0f766e
+                );
+
+            color: white;
+
+            text-align: center;
+        }
+
+        .cta h2 {
+            font-size: 38px;
+
+            line-height: 1.15;
+
+            margin-bottom: 15px;
+
+            letter-spacing: -1px;
+        }
+
+        .cta p {
+            max-width: 620px;
+
+            margin: 0 auto 27px;
+
+            color: #ccfbf1;
+
+            font-size: 15px;
+        }
+
+        .cta .primary-btn {
+            background: white;
+            color: #0f766e;
+        }
+
+        .cta .primary-btn:hover {
+            background: #f0fdfa;
+        }
+
+
+        /* =========================================
+           FOOTER
+        ========================================= */
+
+        footer {
+            background: #0b1320;
+
+            color: white;
+
+            padding: 55px 6% 25px;
+
+            margin-top: 100px;
+        }
+
+        .footer-grid {
+            max-width: 1120px;
+
+            margin: auto;
+
+            display: grid;
+
+            grid-template-columns: 1.5fr 1fr 1fr;
+
+            gap: 60px;
+        }
+
+        .footer-brand p {
+            color: #94a3b8;
+
+            font-size: 13px;
+
+            max-width: 360px;
+
+            margin-top: 15px;
+        }
+
+        footer h4 {
+            font-size: 13px;
+
+            margin-bottom: 17px;
+
+            text-transform: uppercase;
+
+            letter-spacing: 1px;
+        }
+
+        footer a {
+            display: block;
+
+            color: #94a3b8;
+
+            font-size: 13px;
+
+            margin-bottom: 9px;
+        }
+
+        footer a:hover {
+            color: white;
+        }
+
+        .copyright {
+            max-width: 1120px;
+
+            margin: 40px auto 0;
+
+            padding-top: 20px;
+
+            border-top: 1px solid #1e293b;
+
+            color: #64748b;
+
+            font-size: 12px;
+        }
+
+
+        /* =========================================
+           CLINICQUEUE AI
+        ========================================= */
+
+        .ai-floating-button {
+
+            position: fixed;
+
+            right: 25px;
+            bottom: 25px;
+
+            width: 64px;
+            height: 64px;
+
+            border: none;
+
+            border-radius: 50%;
+
+            background: #0f766e;
+
+            color: white;
+
+            font-size: 26px;
+
+            cursor: pointer;
+
+            box-shadow:
+                0 12px 35px rgba(15, 118, 110, 0.35);
+
+            z-index: 9999;
+
+            transition: 0.25s;
+
+        }
+
+        .ai-floating-button:hover {
+
+            background: #115e59;
+
+            transform:
+                translateY(-4px)
+                scale(1.04);
+
+        }
+
+
+        /* AI CHAT WINDOW */
+
+        .ai-chat-window {
+
+            position: fixed;
+
+            right: 25px;
+            bottom: 105px;
+
+            width: 390px;
+
+            max-width:
+                calc(100vw - 30px);
+
+            height: 570px;
+
+            background: white;
+
+            border-radius: 20px;
+
+            box-shadow:
+                0 25px 70px
+                rgba(15, 23, 42, 0.22);
+
+            overflow: hidden;
+
+            display: none;
+
+            flex-direction: column;
+
+            z-index: 9998;
+
+            border:
+                1px solid #e5e7eb;
+
+        }
+
+
+        /* AI HEADER */
+
+        .ai-header {
+
+            background:
+                linear-gradient(
+                    135deg,
+                    #115e59,
+                    #0f766e
+                );
+
+            color: white;
+
+            padding: 17px 18px;
+
+            display: flex;
+
+            justify-content: space-between;
+
+            align-items: center;
+
+        }
+
+        .ai-header-left {
+
+            display: flex;
+
+            align-items: center;
+
+            gap: 10px;
+
+        }
+
+        .ai-icon {
+
+            width: 40px;
+            height: 40px;
+
+            background:
+                rgba(255,255,255,0.15);
+
+            border-radius: 11px;
+
+            display: flex;
+
+            align-items: center;
+
+            justify-content: center;
+
+            font-size: 21px;
+
+        }
+
+        .ai-title {
+
+            font-size: 15px;
+
+            font-weight: 800;
+
+        }
+
+        .ai-subtitle {
+
+            font-size: 11px;
+
+            opacity: 0.82;
+
+        }
+
+        .ai-close {
+
+            border: none;
+
+            background: transparent;
+
+            color: white;
+
+            font-size: 25px;
+
+            cursor: pointer;
+
+        }
+
+
+        /* AI MESSAGES */
+
+        .ai-messages {
+
+            flex: 1;
+
+            overflow-y: auto;
+
+            padding: 18px;
+
+            background: #f8fafc;
+
+            display: flex;
+
+            flex-direction: column;
+
+            gap: 12px;
+
+        }
+
+        .ai-message {
+
+            max-width: 86%;
+
+            padding: 12px 14px;
+
+            border-radius: 14px;
+
+            font-size: 13px;
+
+            line-height: 1.6;
+
+            word-wrap: break-word;
+
+        }
+
+        .ai-message.ai {
+
+            align-self: flex-start;
+
+            background: white;
+
+            color: #172033;
+
+            border:
+                1px solid #e5e7eb;
+
+            border-bottom-left-radius: 4px;
+
+        }
+
+        .ai-message.user {
+
+            align-self: flex-end;
+
+            background: #0f766e;
+
+            color: white;
+
+            border-bottom-right-radius: 4px;
+
+        }
+
+
+        /* TYPING */
+
+        .ai-typing {
+
+            display: none;
+
+            align-self: flex-start;
+
+            background: white;
+
+            border:
+                1px solid #e5e7eb;
+
+            padding: 10px 14px;
+
+            border-radius: 14px;
+
+            font-size: 12px;
+
+            color: #64748b;
+
+        }
+
+
+        /* INPUT */
+
+        .ai-input-area {
+
+            padding: 12px;
+
+            background: white;
+
+            border-top:
+                1px solid #e5e7eb;
+
+            display: flex;
+
+            gap: 8px;
+
+        }
+
+        .ai-input {
+
+            flex: 1;
+
+            border:
+                1px solid #d9e0e7;
+
+            border-radius: 11px;
+
+            padding: 11px 12px;
+
+            font-family: inherit;
+
+            font-size: 13px;
+
+            outline: none;
+
+        }
+
+        .ai-input:focus {
+
+            border-color: #0f766e;
+
+        }
+
+        .ai-send {
+
+            width: 44px;
+
+            border: none;
+
+            border-radius: 11px;
+
+            background: #0f766e;
+
+            color: white;
+
+            cursor: pointer;
+
+            font-size: 17px;
+
+        }
+
+        .ai-send:hover {
+
+            background: #115e59;
+
+        }
+
+
+        /* AI QUICK ACTIONS */
+
+        .ai-quick-actions {
+
+            display: flex;
+
+            gap: 7px;
+
+            flex-wrap: wrap;
+
+            margin-top: 10px;
+
+        }
+
+        .ai-quick {
+
+            border:
+                1px solid #d9e0e7;
+
+            background: #f8fafc;
+
+            color: #0f766e;
+
+            border-radius: 20px;
+
+            padding: 7px 10px;
+
+            font-size: 11px;
+
+            font-weight: 700;
+
+            cursor: pointer;
+
+        }
+
+        .ai-quick:hover {
+
+            background: #f0fdfa;
+
+            border-color: #0f766e;
+
+        }
+
+
+        /* RESET */
+
+        .ai-reset {
+
+            border: none;
+
+            background: transparent;
+
+            color: rgba(255,255,255,0.8);
+
+            font-size: 11px;
+
+            cursor: pointer;
+
+            margin-top: 2px;
+
+        }
+
+        .ai-reset:hover {
+
+            color: white;
+
+            text-decoration: underline;
+
+        }
+
+
+        /* =========================================
+           MOBILE
+        ========================================= */
+
+        @media (max-width: 950px) {
+
+            .nav-links {
+                display: none;
+            }
+
+            .hero {
+                grid-template-columns: 1fr;
+
+                gap: 45px;
+
+                padding-top: 55px;
+            }
+
+            .hero-image-wrapper {
+                max-width: 650px;
+            }
+
+            .why-grid,
+            .services-grid,
+            .doctors-grid,
+            .reviews-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+        }
+
+
+        @media (max-width: 650px) {
+
+            .navbar {
+                padding: 0 20px;
+            }
+
+            .brand-text {
+                font-size: 18px;
+            }
+
+            .nav-actions .login-btn {
+                display: none;
+            }
+
+            .register-btn {
+                padding: 9px 13px;
+            }
+
+            .hero {
+                padding: 45px 20px 70px;
+            }
+
+            .hero h1 {
+                font-size: 43px;
+                letter-spacing: -1.7px;
+            }
+
+            .hero-description {
+                font-size: 16px;
+            }
+
+            .hero-image {
+                height: 400px;
+            }
+
+            .image-card {
+                left: 15px;
+                bottom: 15px;
+            }
+
+            .stats {
+                margin: -20px 20px 0;
+
+                grid-template-columns: 1fr;
+            }
+
+            .stat {
+                border-right: none;
+
+                border-bottom:
+                    1px solid #edf0f4;
+            }
+
+            .stat:last-child {
+                border-bottom: none;
+            }
+
+            section {
+                padding: 75px 20px;
+            }
+
+            .section-heading h2 {
+                font-size: 31px;
+            }
+
+            .why-grid,
+            .services-grid,
+            .doctors-grid,
+            .reviews-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .cta {
+                padding: 50px 25px;
+            }
+
+            .cta h2 {
+                font-size: 30px;
+            }
+
+            .footer-grid {
+                grid-template-columns: 1fr;
+                gap: 35px;
+            }
+
+
+            /* AI MOBILE */
+
+            .ai-chat-window {
+
+                right: 15px;
+
+                bottom: 92px;
+
+                width:
+                    calc(100vw - 30px);
+
+                height: 70vh;
+
+                min-height: 450px;
+
+            }
+
+            .ai-floating-button {
+
+                right: 18px;
+
+                bottom: 18px;
+
+                width: 58px;
+
+                height: 58px;
+
+            }
+
+        }
+
+    </style>
+    <link
+    rel="stylesheet"
+    href="{{ url_for('static', filename='accessibility.css') }}"
+>
+
+</head>
+
+
+<body>
+
+
+<!-- =========================================
+     NAVIGATION
+========================================= -->
+
+<nav class="navbar">
+
+    <a href="/" class="brand">
+
+        <div class="brand-mark">
+            C
+        </div>
+
+        <div class="brand-text">
+            Clinic<span>Queue</span>
+        </div>
+
+    </a>
+
+
+    <div class="nav-links">
+
+        <a href="#why-us">
+            Why Us
+        </a>
+
+        <a href="#services">
+            Services
+        </a>
+
+        <a href="#doctors">
+            Doctors
+        </a>
+
+        <a href="#reviews">
+            Reviews
+        </a>
+
+    </div>
+
+
+    <div class="nav-actions">
+
+        <a
+            href="{{ url_for('auth.login') }}"
+            class="login-btn"
+        >
+            Sign In
+        </a>
+
+        <a
+            href="{{ url_for('auth.register') }}"
+            class="register-btn"
+        >
+            Get Started
+        </a>
+
+    </div>
+
+</nav>
+
+
+
+<!-- =========================================
+     HERO
+========================================= -->
+
+<section class="hero">
+
+
+    <div class="hero-content">
+
+        <div class="eyebrow">
+            Modern Healthcare Management
+        </div>
+
+
+        <h1>
+
+            Better healthcare.
+
+            <br>
+
+            <span>Less waiting.</span>
+
+        </h1>
+
+
+        <p class="hero-description">
+
+            ClinicQueue makes it easier to book your appointment,
+            receive your queue number and know when it is your turn
+            to see the doctor.
+
+        </p>
+
+
+        <div class="hero-buttons">
+
+            <a
+                href="{{ url_for('auth.register') }}"
+                class="primary-btn"
+            >
+                Book an Appointment
+            </a>
+
+
+            <a
+                href="#how-it-works"
+                class="secondary-btn"
+            >
+                See How It Works
+            </a>
+
+        </div>
+
+
+        <div class="hero-note">
+
+            <span class="hero-note-dot"></span>
+
+            Designed for a smoother patient experience
+
+        </div>
+
+    </div>
+
+
+
+    <div class="hero-image-wrapper">
+
+        <img
+            class="hero-image"
+            src="https://estaticos-cdn.prensaiberica.es/clip/3b5cf70a-73ab-4195-870c-41562e0933a6_source-aspect-ratio_default_0.jpg"
+            alt="Doctor consulting with a patient in a modern clinic"
+        >
+
+
+        <div class="image-card">
+
+            <div class="image-card-title">
+                Patient-first care
+            </div>
+
+            <div class="image-card-text">
+                Organized appointments and smarter queues.
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+
+<!-- =========================================
+     STATS
+========================================= -->
+
+<div class="stats">
+
+    <div class="stat">
+
+        <div class="stat-number">
+            24/7
+        </div>
+
+        <div class="stat-label">
+            Appointment access
+        </div>
+
+    </div>
+
+
+    <div class="stat">
+
+        <div class="stat-number">
+            Real-time
+        </div>
+
+        <div class="stat-label">
+            Queue updates
+        </div>
+
+    </div>
+
+
+    <div class="stat">
+
+        <div class="stat-number">
+            Secure
+        </div>
+
+        <div class="stat-label">
+            Patient information
+        </div>
+
+    </div>
+
+</div>
+
+
+
+<!-- =========================================
+     WHY CHOOSE US
+========================================= -->
+
+<section
+    class="why-section"
+    id="why-us"
+>
+
+    <div class="section-heading">
+
+        <div class="section-label">
+            Why ClinicQueue
+        </div>
+
+        <h2>
+            Healthcare designed around your time.
+        </h2>
+
+        <p>
+            We combine simple appointment management with
+            real-time queue coordination to make every visit
+            more predictable.
+        </p>
+
+    </div>
+
+
+    <div class="why-grid">
+
+
+        <div class="why-card">
+
+            <div class="why-number">
+                01
+            </div>
+
+            <h3>
+                Less time in waiting rooms
+            </h3>
+
+            <p>
+                Know your queue position and follow your
+                appointment progress without unnecessary
+                waiting.
+            </p>
+
+        </div>
+
+
+        <div class="why-card">
+
+            <div class="why-number">
+                02
+            </div>
+
+            <h3>
+                Simple appointment booking
+            </h3>
+
+            <p>
+                Choose an available doctor, select a suitable
+                time and keep all your appointments organized
+                in one place.
+            </p>
+
+        </div>
+
+
+        <div class="why-card">
+
+            <div class="why-number">
+                03
+            </div>
+
+            <h3>
+                Connected clinic workflow
+            </h3>
+
+            <p>
+                Patients, doctors and clinic administrators
+                work from one coordinated system.
+            </p>
+
+        </div>
+
+
+    </div>
+
+</section>
+
+
+
+<!-- =========================================
+     HOW IT WORKS
+========================================= -->
+
+<section
+    id="how-it-works"
+    class="services-section"
+>
+
+    <div class="section-heading">
+
+        <div class="section-label">
+            How It Works
+        </div>
+
+        <h2>
+            From appointment to consultation.
+        </h2>
+
+        <p>
+            A straightforward process designed to keep
+            patients and medical teams synchronized.
+        </p>
+
+    </div>
+
+
+    <div class="services-grid">
+
+
+        <div class="service">
+
+            <h3>
+                01. Create your account
+            </h3>
+
+            <p>
+                Register securely and create your patient
+                profile.
+            </p>
+
+        </div>
+
+
+        <div class="service">
+
+            <h3>
+                02. Book your appointment
+            </h3>
+
+            <p>
+                Select an available doctor and appointment
+                time.
+            </p>
+
+        </div>
+
+
+        <div class="service">
+
+            <h3>
+                03. Receive your queue number
+            </h3>
+
+            <p>
+                Once your appointment is confirmed, your
+                queue position becomes available.
+            </p>
+
+        </div>
+
+
+        <div class="service">
+
+            <h3>
+                04. Follow your queue
+            </h3>
+
+            <p>
+                See whether you are waiting, called or being
+                served.
+            </p>
+
+        </div>
+
+
+        <div class="service">
+
+            <h3>
+                05. Meet your doctor
+            </h3>
+
+            <p>
+                The medical team calls patients in an organized
+                sequence.
+            </p>
+
+        </div>
+
+
+        <div class="service">
+
+            <h3>
+                06. Complete your consultation
+            </h3>
+
+            <p>
+                Your consultation journey ends when the doctor
+                completes your visit.
+            </p>
+
+        </div>
+
+
+    </div>
+
+</section>
+
+
+
+<!-- =========================================
+     DOCTORS
+========================================= -->
+
+<section
+    id="doctors"
+    class="doctors-section"
+>
+
+    <div class="section-heading">
+
+        <div class="section-label">
+            Medical Team
+        </div>
+
+        <h2>
+            Experienced professionals, focused on you.
+        </h2>
+
+        <p>
+            ClinicQueue is built to connect patients with
+            qualified medical professionals in an organized
+            clinical environment.
+        </p>
+
+    </div>
+
+
+    <div class="doctors-grid">
+
+
+        <div class="doctor-card">
+
+            <img
+                class="doctor-image"
+                src="https://images.unsplash.com/photo-1612349317150-e413f6a5b16d?auto=format&fit=crop&w=900&q=85"
+                alt="Medical professional"
+            >
+
+            <div class="doctor-info">
+
+                <div class="doctor-name">
+                    Medical Consultation
+                </div>
+
+                <div class="doctor-specialty">
+                    General Medicine
+                </div>
+
+                <p class="doctor-description">
+                    Professional medical consultation
+                    and patient-focused care.
+                </p>
+
+            </div>
+
+        </div>
+
+
+        <div class="doctor-card">
+
+            <img
+                class="doctor-image"
+                src="https://images.unsplash.com/photo-1594824476967-48c8b964273f?auto=format&fit=crop&w=900&q=85"
+                alt="Female medical professional"
+            >
+
+            <div class="doctor-info">
+
+                <div class="doctor-name">
+                    Specialist Care
+                </div>
+
+                <div class="doctor-specialty">
+                    Specialist Consultation
+                </div>
+
+                <p class="doctor-description">
+                    Access organized appointments with
+                    experienced healthcare professionals.
+                </p>
+
+            </div>
+
+        </div>
+
+
+        <div class="doctor-card">
+
+            <img
+                class="doctor-image"
+                src="https://images.unsplash.com/photo-1538108149393-fbbd81895907?auto=format&fit=crop&w=900&q=85"
+                alt="Modern healthcare facility"
+            >
+
+            <div class="doctor-info">
+
+                <div class="doctor-name">
+                    Patient Care Team
+                </div>
+
+                <div class="doctor-specialty">
+                    Coordinated Healthcare
+                </div>
+
+                <p class="doctor-description">
+                    A connected clinical workflow that keeps
+                    patients and healthcare teams informed.
+                </p>
+
+            </div>
+
+        </div>
+
+
+    </div>
+
+</section>
+
+
+
+<!-- =========================================
+     REVIEWS
+========================================= -->
+
+<section
+    id="reviews"
+    class="reviews-section"
+>
+
+    <div class="section-heading">
+
+        <div class="section-label">
+            Patient Experience
+        </div>
+
+        <h2>
+            What patients say.
+        </h2>
+
+        <p>
+            A better healthcare experience starts with making
+            every step easier to understand.
+        </p>
+
+    </div>
+
+
+    <div class="reviews-grid">
+
+
+        <div class="review">
+
+            <div class="stars">
+                ★★★★★
+            </div>
+
+            <p class="review-text">
+
+                "The queue system makes the whole appointment
+                process much easier. I know when my appointment
+                is confirmed and can follow my queue."
+
+            </p>
+
+            <div class="review-author">
+                Patient Experience
+            </div>
+
+            <div class="review-role">
+                ClinicQueue user
+            </div>
+
+        </div>
+
+
+        <div class="review">
+
+            <div class="stars">
+                ★★★★★
+            </div>
+
+            <p class="review-text">
+
+                "Instead of wondering what is happening,
+                patients can clearly see their appointment
+                and queue status."
+
+            </p>
+
+            <div class="review-author">
+                Patient Experience
+            </div>
+
+            <div class="review-role">
+                ClinicQueue user
+            </div>
+
+        </div>
+
+
+        <div class="review">
+
+            <div class="stars">
+                ★★★★★
+            </div>
+
+            <p class="review-text">
+
+                "A simple idea that makes the clinic experience
+                more organized for both patients and doctors."
+
+            </p>
+
+            <div class="review-author">
+                Patient Experience
+            </div>
+
+            <div class="review-role">
+                ClinicQueue user
+            </div>
+
+        </div>
+
+
+    </div>
+
+</section>
+
+
+
+<!-- =========================================
+     CTA
+========================================= -->
+
+<section>
+
+    <div class="cta">
+
+        <h2>
+            Your time matters.
+        </h2>
+
+        <p>
+            Create your ClinicQueue account and take control
+            of your next clinic appointment.
+        </p>
+
+
+        <a
+            href="{{ url_for('auth.register') }}"
+            class="primary-btn"
+        >
+            Get Started
+        </a>
+
+    </div>
+
+</section>
+
+
+
+<!-- =========================================
+     FOOTER
+========================================= -->
+
+<footer>
+
+    <div class="footer-grid">
+
+
+        <div class="footer-brand">
+
+            <div class="brand">
+
+                <div class="brand-mark">
+                    C
+                </div>
+
+                <div class="brand-text">
+                    Clinic<span>Queue</span>
+                </div>
+
+            </div>
+
+            <p>
+                A modern clinic appointment and queue
+                management platform designed to make
+                healthcare more organized and accessible.
+            </p>
+
+        </div>
+
+
+        <div>
+
+            <h4>
+                Platform
+            </h4>
+
+            <a href="#why-us">
+                Why Us
+            </a>
+
+            <a href="#how-it-works">
+                How It Works
+            </a>
+
+            <a href="#doctors">
+                Doctors
+            </a>
+
+            <a href="#reviews">
+                Reviews
+            </a>
+
+        </div>
+
+
+        <div>
+
+            <h4>
+                Account
+            </h4>
+
+            <a href="{{ url_for('auth.login') }}">
+                Sign In
+            </a>
+
+            <a href="{{ url_for('auth.register') }}">
+                Create Account
+            </a>
+
+        </div>
+
+
+    </div>
+
+
+    <div class="copyright">
+
+        © 2026 ClinicQueue. Built for better clinic experiences.
+
+    </div>
+
+</footer>
+
+
+
+<!-- =========================================
+     CLINICQUEUE AI BUTTON
+========================================= -->
+
+<button
+    type="button"
+    class="ai-floating-button"
+    id="aiFloatingButton"
+    onclick="toggleClinicAI()"
+    aria-label="Open ClinicQueue AI"
+>
+    🤖
+</button>
+
+
+
+<!-- =========================================
+     CLINICQUEUE AI CHAT
+========================================= -->
+
+<div
+    class="ai-chat-window"
+    id="clinicAI"
+>
+
+    <!-- AI HEADER -->
+
+    <div class="ai-header">
+
+        <div class="ai-header-left">
+
+            <div class="ai-icon">
+                🤖
+            </div>
+
+            <div>
+
+                <div class="ai-title">
+                    ClinicQueue AI
+                </div>
+
+                <div class="ai-subtitle">
+                    Health & Appointment Assistant
+                </div>
+
+                <button
+                    type="button"
+                    class="ai-reset"
+                    onclick="resetClinicAI()"
+                >
+                    Reset conversation
+                </button>
+
+            </div>
+
+        </div>
+
+
+        <button
+            type="button"
+            class="ai-close"
+            onclick="toggleClinicAI()"
+            aria-label="Close AI"
+        >
+            ×
+        </button>
+
+    </div>
+
+
+
+    <!-- MESSAGES -->
+
+    <div
+        class="ai-messages"
+        id="aiMessages"
+    >
+
+        <div class="ai-message ai">
+
+            Hello 👋 I'm <strong>ClinicQueue AI</strong>.
+
+            <br><br>
+
+            I can help you with:
+
+            <br>
+            • General health questions
+            <br>
+            • Understanding common symptoms
+            <br>
+            • ClinicQueue information
+            <br>
+            • Finding available doctors
+            <br>
+            • Appointment guidance
+
+            <br><br>
+
+            How can I help you today?
+
+            <div class="ai-quick-actions">
+
+                <button
+                    type="button"
+                    class="ai-quick"
+                    onclick="quickAIMessage('How do I book an appointment?')"
+                >
+                    Book appointment
+                </button>
+
+                <button
+                    type="button"
+                    class="ai-quick"
+                    onclick="quickAIMessage('What doctors are available?')"
+                >
+                    Available doctors
+                </button>
+
+                <button
+                    type="button"
+                    class="ai-quick"
+                    onclick="quickAIMessage('I have a health question.')"
+                >
+                    Health question
+                </button>
+
+            </div>
+
+        </div>
+
+
+        <div
+            class="ai-typing"
+            id="aiTyping"
+        >
+            ClinicQueue AI is thinking...
+        </div>
+
+    </div>
+
+
+
+    <!-- INPUT -->
+
+    <form
+        class="ai-input-area"
+        onsubmit="sendClinicAI(event)"
+    >
+
+        <input
+            type="text"
+            id="aiInput"
+            class="ai-input"
+            placeholder="Ask ClinicQueue AI..."
+            autocomplete="off"
+            maxlength="3000"
+        >
+
+        <button
+            type="submit"
+            class="ai-send"
+            aria-label="Send message"
+        >
+            ➤
+        </button>
+
+    </form>
+
+</div>
+
+
+
+<!-- =========================================
+     CLINICQUEUE AI JAVASCRIPT
+========================================= -->
+
+<script>
+
+let clinicAIIsOpen = false;
+
+
+/* =========================================
+   OPEN / CLOSE AI
+========================================= */
+
+function toggleClinicAI() {
+
+    const aiWindow =
+        document.getElementById("clinicAI");
+
+    clinicAIIsOpen =
+        !clinicAIIsOpen;
+
+
+    if (clinicAIIsOpen) {
+
+        aiWindow.style.display =
+            "flex";
+
+        setTimeout(function () {
+
+            document
+                .getElementById("aiInput")
+                .focus();
+
+        }, 150);
+
+    } else {
+
+        aiWindow.style.display =
+            "none";
+
+    }
+
+}
+
+
+/* =========================================
+   ADD MESSAGE
+========================================= */
+
+function addAIMessage(
+    message,
+    sender
+) {
+
+    const messages =
+        document.getElementById("aiMessages");
+
+    const typing =
+        document.getElementById("aiTyping");
+
+
+    const messageElement =
+        document.createElement("div");
+
+
+    messageElement.className =
+        "ai-message " + sender;
+
+
+    /*
+        Escape HTML so AI responses
+        cannot inject unwanted HTML.
+    */
+
+    const safeMessage =
+        String(message)
+            .replace(/&/g, "&amp;")
+            .replace(/</g, "&lt;")
+            .replace(/>/g, "&gt;")
+            .replace(/\n/g, "<br>");
+
+
+    messageElement.innerHTML =
+        safeMessage;
+
+
+    messages.insertBefore(
+        messageElement,
+        typing
+    );
+
+
+    messages.scrollTop =
+        messages.scrollHeight;
+
+}
+
+
+/* =========================================
+   QUICK MESSAGE
+========================================= */
+
+function quickAIMessage(message) {
+
+    const input =
+        document.getElementById("aiInput");
+
+    input.value =
+        message;
+
+    input.focus();
+
+}
+
+
+/* =========================================
+   SEND MESSAGE
+========================================= */
+
+async function sendClinicAI(event) {
+
+    event.preventDefault();
+
+
+    const input =
+        document.getElementById("aiInput");
+
+
+    const message =
+        input.value.trim();
+
+
+    if (!message) {
+        return;
+    }
+
+
+    /* Show user message */
+
+    addAIMessage(
+        message,
+        "user"
+    );
+
+
+    input.value =
+        "";
+
+
+    /* Disable input while waiting */
+
+    input.disabled =
+        true;
+
+
+    /* Show typing */
+
+    const typing =
+        document.getElementById("aiTyping");
+
+
+    typing.style.display =
+        "block";
+
+
+    const messages =
+        document.getElementById("aiMessages");
+
+
+    messages.scrollTop =
+        messages.scrollHeight;
+
+
+    try {
+
+        const response =
+            await fetch(
+                "{{ url_for('ai.chat') }}",
+                {
+                    method: "POST",
+
+                    headers: {
+                        "Content-Type":
+                            "application/json"
+                    },
+
+                    body: JSON.stringify({
+                        message: message
+                    })
+                }
+            );
+
+
+        let data;
+
+
+        try {
+
+            data =
+                await response.json();
+
+        } catch (jsonError) {
+
+            data = {
+                success: false,
+                message:
+                    "The AI server returned an invalid response."
+            };
+
+        }
+
+
+        typing.style.display =
+            "none";
+
+
+        if (
+            response.ok &&
+            data.success
+        ) {
+
+            addAIMessage(
+                data.message,
+                "ai"
+            );
+
+        } else {
+
+            addAIMessage(
+                data.message ||
+                "Sorry, ClinicQueue AI is temporarily unavailable.",
+                "ai"
+            );
+
+        }
+
+
+    } catch (error) {
+
+        console.error(
+            "ClinicQueue AI ERROR:",
+            error
+        );
+
+
+        typing.style.display =
+            "none";
+
+
+        addAIMessage(
+            "I cannot connect to ClinicQueue AI right now. Please check that the Flask server is running and try again.",
+            "ai"
+        );
+
+    }
+
+
+    input.disabled =
+        false;
+
+
+    input.focus();
+
+}
+
+
+/* =========================================
+   RESET CONVERSATION
+========================================= */
+
+async function resetClinicAI() {
+
+    try {
+
+        const response =
+            await fetch(
+                "{{ url_for('ai.reset') }}",
+                {
+                    method: "POST"
+                }
+            );
+
+
+        const data =
+            await response.json();
+
+
+        if (data.success) {
+
+            const messages =
+                document.getElementById("aiMessages");
+
+
+            const typing =
+                document.getElementById("aiTyping");
+
+
+            messages.innerHTML = `
+
+                <div class="ai-message ai">
+
+                    Hello 👋 I'm
+                    <strong>ClinicQueue AI</strong>.
+
+                    <br><br>
+
+                    Your conversation has been reset.
+
+                    <br><br>
+
+                    How can I help you today?
+
+                </div>
+
+            `;
+
+
+            messages.appendChild(
+                typing
+            );
+
+        }
+
+    } catch (error) {
+
+        console.error(
+            "AI RESET ERROR:",
+            error
+        );
+
+    }
+
+}
+
+
+/* =========================================
+   ENTER KEY
+========================================= */
+
+document
+    .getElementById("aiInput")
+    .addEventListener(
+        "keydown",
+        function(event) {
+
+            if (
+                event.key === "Enter" &&
+                !event.shiftKey
+            ) {
+
+                event.preventDefault();
+
+                document
+                    .querySelector(".ai-input-area")
+                    .requestSubmit();
+
+            }
+
+        }
+    );
+
+</script>
+
+<!-- =====================================================
+     CLINICQUEUE ACCESSIBILITY
+===================================================== -->
+
+<div class="accessibility-wrapper">
+
+    <div
+        id="accessibilityPanel"
+        class="accessibility-panel"
+    >
+
+        <div class="accessibility-title">
+            Accessibility
+        </div>
+
+
+        <button
+            id="inversionOption"
+            class="accessibility-option"
+            type="button"
+        >
+            <span class="accessibility-icon">◐</span>
+            <span>Color Inversion</span>
+        </button>
+
+
+        <button
+            id="textOption"
+            class="accessibility-option"
+            type="button"
+        >
+            <span class="accessibility-icon">🔠</span>
+            <span>Large Text</span>
+        </button>
+
+
+        <button
+            id="readOption"
+            class="accessibility-option"
+            type="button"
+        >
+            <span class="accessibility-icon">🔊</span>
+            <span>Read Page Aloud</span>
+        </button>
+
+
+        <button
+            id="contrastOption"
+            class="accessibility-option"
+            type="button"
+        >
+            <span class="accessibility-icon">🎨</span>
+            <span>High Contrast</span>
+        </button>
+
+
+        <button
+            id="accessibilityReset"
+            class="accessibility-reset"
+            type="button"
+        >
+            Reset Accessibility
+        </button>
+
+    </div>
+
+
+    <button
+        id="accessibilityToggle"
+        class="accessibility-button"
+        type="button"
+        aria-label="Open accessibility options"
+        title="Accessibility"
+    >
+        ♿
+    </button>
+
+</div>
+
+
+<script
+    src="{{ url_for('static', filename='accessibility.js') }}"
+></script>
+</body>
+</html>

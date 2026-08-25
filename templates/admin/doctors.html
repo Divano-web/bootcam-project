@@ -1,0 +1,711 @@
+[8/24/2026 10:49 AM] Divano Givenchy: <!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>ClinicQueue | Doctors</title>
+
+    <style>
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #f5f7fb;
+            color: #172033;
+        }
+
+        .app {
+            display: flex;
+            min-height: 100vh;
+        }
+
+        /* ================= SIDEBAR ================= */
+
+        .sidebar {
+            width: 250px;
+            background: #111827;
+            color: white;
+            padding: 28px 18px;
+            position: fixed;
+            top: 0;
+            bottom: 0;
+            left: 0;
+        }
+
+        .brand {
+            font-size: 24px;
+            font-weight: bold;
+        }
+
+        .subtitle {
+            color: #9ca3af;
+            font-size: 13px;
+            margin-top: 5px;
+            margin-bottom: 35px;
+        }
+
+        .menu-title {
+            color: #6b7280;
+            font-size: 11px;
+            text-transform: uppercase;
+            margin: 20px 12px 10px;
+        }
+
+        .menu a {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 13px 14px;
+            margin-bottom: 6px;
+            border-radius: 9px;
+            text-decoration: none;
+            color: #d1d5db;
+            font-size: 14px;
+        }
+
+        .menu a:hover,
+        .menu a.active {
+            background: #2563eb;
+            color: white;
+        }
+
+        .logout {
+            position: absolute;
+            bottom: 25px;
+            left: 18px;
+            right: 18px;
+        }
+
+        /* ================= MAIN ================= */
+
+        .main {
+            margin-left: 250px;
+            width: calc(100% - 250px);
+            padding: 30px 35px;
+        }
+
+        .topbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 30px;
+        }
+
+        .heading h1 {
+            font-size: 28px;
+            margin-bottom: 7px;
+        }
+
+        .heading p {
+            color: #6b7280;
+        }
+
+        .profile {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            background: white;
+            padding: 9px 15px;
+            border-radius: 30px;
+            border: 1px solid #e5e7eb;
+        }
+
+        .avatar {
+            width: 38px;
+            height: 38px;
+            border-radius: 50%;
+            background: #2563eb;
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+        }
+
+        /* ================= TOOLBAR ================= */
+
+        .toolbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 22px;
+            gap: 15px;
+        }
+
+        .search {
+            flex: 1;
+            max-width: 500px;
+            position: relative;
+        }
+
+        .search input {
+            width: 100%;
+            padding: 13px 15px 13px 42px;
+            border: 1px solid #e5e7eb;
+            border-radius: 9px;
+            outline: none;
+            font-size: 14px;
+            background: white;
+        }
+
+        .search-icon {
+            position: absolute;
+            left: 15px;
+            top: 13px;
+        }
+
+        .button {
+            border: none;
+            padding: 12px 18px;
+            border-radius: 8px;
+            background: #2563eb;
+            color: white;
+            text-decoration: none;
+            font-size: 13px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        /* ================= CARD ================= */
+[8/24/2026 10:49 AM] Divano Givenchy: .card {
+            background: white;
+            border: 1px solid #e5e7eb;
+            border-radius: 14px;
+            overflow: hidden;
+        }
+
+        .card-header {
+            padding: 22px 23px;
+            border-bottom: 1px solid #e5e7eb;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .card-header h2 {
+            font-size: 18px;
+        }
+
+        .doctor-count {
+            color: #6b7280;
+            font-size: 13px;
+        }
+
+        /* ================= TABLE ================= */
+
+        .table-wrapper {
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            min-width: 750px;
+        }
+
+        th {
+            text-align: left;
+            padding: 15px 20px;
+            background: #f9fafb;
+            color: #6b7280;
+            font-size: 11px;
+            text-transform: uppercase;
+        }
+
+        td {
+            padding: 17px 20px;
+            border-top: 1px solid #f0f1f3;
+            font-size: 13px;
+        }
+
+        .doctor-info {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .doctor-avatar {
+            width: 42px;
+            height: 42px;
+            border-radius: 10px;
+            background: #eff6ff;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 19px;
+        }
+
+        .doctor-name {
+            font-weight: bold;
+            margin-bottom: 4px;
+        }
+
+        .doctor-email {
+            color: #6b7280;
+            font-size: 12px;
+        }
+
+        .specialization {
+            font-weight: 600;
+        }
+
+        .clinic {
+            color: #4b5563;
+        }
+
+        /* ================= STATUS ================= */
+
+        .status {
+            display: inline-block;
+            padding: 6px 11px;
+            border-radius: 20px;
+            font-size: 10px;
+            font-weight: bold;
+        }
+
+        .available {
+            background: #dcfce7;
+            color: #166534;
+        }
+
+        .unavailable {
+            background: #fee2e2;
+            color: #991b1b;
+        }
+
+        /* ================= ACTION ================= */
+
+        .action {
+            color: #2563eb;
+            text-decoration: none;
+            font-weight: bold;
+            font-size: 12px;
+        }
+
+        .action:hover {
+            text-decoration: underline;
+        }
+
+        .empty {
+            text-align: center;
+            padding: 50px 20px;
+            color: #6b7280;
+        }
+
+        /* ================= MOBILE ================= */
+
+        @media (max-width: 700px) {
+
+            .app {
+                display: block;
+            }
+
+            .sidebar {
+                position: relative;
+                width: 100%;
+            }
+
+            .main {
+                margin-left: 0;
+                width: 100%;
+                padding: 20px;
+            }
+
+            .topbar {
+                align-items: flex-start;
+                gap: 15px;
+            }
+
+            .toolbar {
+                flex-direction: column;
+                align-items: stretch;
+            }
+
+            .search {
+                max-width: none;
+            }
+
+            .logout {
+                position: static;
+                margin-top: 20px;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+<div class="app">
+
+
+    <!-- ================= SIDEBAR ================= -->
+
+    <aside class="sidebar">
+
+        <div class="brand">
+            ClinicQueue
+        </div>
+
+        <div class="subtitle">
+            Administration Portal
+        </div>
+
+
+        <div class="menu-title">
+            MAIN MENU
+        </div>
+
+        <nav class="menu">
+
+            <a href="{{ url_for('admin.dashboard') }}">
+                🏠 Dashboard
+            </a>
+[8/24/2026 10:49 AM] Divano Givenchy: <a
+                href="{{ url_for('admin.doctors') }}"
+                class="active"
+            >
+                👨‍⚕️ Doctors
+            </a>
+
+            <a href="#">
+                👥 Patients
+            </a>
+
+            <a href="#">
+                🏥 Clinics
+            </a>
+
+            <a href="#">
+                📅 Appointments
+            </a>
+
+            <a href="#">
+                🎫 Queue Monitor
+            </a>
+
+        </nav>
+
+
+        <div class="menu-title">
+            SYSTEM
+        </div>
+
+        <nav class="menu">
+
+            <a href="#">
+                📊 Reports
+            </a>
+
+            <a href="#">
+                ⚙ Settings
+            </a>
+
+        </nav>
+
+
+        <div class="logout">
+
+            <nav class="menu">
+
+                <a href="{{ url_for('auth.logout') }}">
+                    🚪 Logout
+                </a>
+
+            </nav>
+
+        </div>
+
+    </aside>
+
+
+    <!-- ================= MAIN ================= -->
+
+    <main class="main">
+
+
+        <!-- TOPBAR -->
+
+        <div class="topbar">
+
+            <div class="heading">
+
+                <h1>
+                    Doctors
+                </h1>
+
+                <p>
+                    Manage doctors registered with ClinicQueue.
+                </p>
+
+            </div>
+
+
+            <div class="profile">
+
+                <div class="avatar">
+                    A
+                </div>
+
+                <span>
+                    Administrator
+                </span>
+
+            </div>
+
+        </div>
+
+
+        <!-- TOOLBAR -->
+
+        <div class="toolbar">
+
+            <div class="search">
+
+                <span class="search-icon">
+                    🔎
+                </span>
+
+                <input
+                    type="text"
+                    id="doctorSearch"
+                    placeholder="Search doctors..."
+                    onkeyup="searchDoctors()"
+                >
+
+            </div>
+
+
+            <a
+                href="#"
+                class="button"
+            >
+                + Add Doctor
+            </a>
+
+        </div>
+
+
+        <!-- DOCTOR TABLE -->
+
+        <div class="card">
+
+            <div class="card-header">
+
+                <h2>
+                    Doctor Directory
+                </h2>
+
+                <span class="doctor-count">
+
+                    {{ doctors|length }}
+                    doctor(s)
+
+                </span>
+
+            </div>
+
+
+            {% if doctors %}
+
+                <div class="table-wrapper">
+
+                    <table id="doctorTable">
+
+                        <thead>
+
+                            <tr>
+
+                                <th>
+                                    Doctor
+                                </th>
+
+                                <th>
+                                    Specialization
+                                </th>
+
+                                <th>
+                                    Clinic
+                                </th>
+
+                                <th>
+                                    Availability
+                                </th>
+
+                                <th>
+                                    Action
+                                </th>
+
+                            </tr>
+
+                        </thead>
+
+
+                        <tbody>
+
+                        {% for doctor in doctors %}
+
+                            <tr>
+
+                                <td>
+
+                                    <div class="doctor-info">
+
+                                        <div class="doctor-avatar">
+                                            👨‍⚕️
+                                        </div>
+
+                                        <div>
+
+                                            <div class="doctor-name">
+                                                Dr. {{ doctor.full_name }}
+                                            </div>
+[8/24/2026 10:49 AM] Divano Givenchy: <div class="doctor-email">
+                                                {{ doctor.email }}
+                                            </div>
+
+                                        </div>
+
+                                    </div>
+
+                                </td>
+
+
+                                <td>
+
+                                    <span class="specialization">
+
+                                        {{ doctor.specialization }}
+
+                                    </span>
+
+                                </td>
+
+
+                                <td>
+
+                                    <span class="clinic">
+
+                                        {{ doctor.clinic_name or "Not assigned" }}
+
+                                    </span>
+
+                                </td>
+
+
+                                <td>
+
+                                    {% if doctor.available %}
+
+                                        <span class="status available">
+                                            ● AVAILABLE
+                                        </span>
+
+                                    {% else %}
+
+                                        <span class="status unavailable">
+                                            ● UNAVAILABLE
+                                        </span>
+
+                                    {% endif %}
+
+                                </td>
+
+
+                                <td>
+
+                                    <a
+                                        href="#"
+                                        class="action"
+                                    >
+                                        Manage
+                                    </a>
+
+                                </td>
+
+                            </tr>
+
+                        {% endfor %}
+
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+            {% else %}
+
+                <div class="empty">
+
+                    <h3>
+                        No doctors found
+                    </h3>
+
+                    <p>
+                        There are currently no doctors registered.
+                    </p>
+
+                </div>
+
+            {% endif %}
+
+        </div>
+
+    </main>
+
+</div>
+
+
+<script>
+
+function searchDoctors() {
+
+    let input =
+        document
+        .getElementById("doctorSearch")
+        .value
+        .toLowerCase();
+
+    let rows =
+        document
+        .querySelectorAll("#doctorTable tbody tr");
+
+    rows.forEach(function(row) {
+
+        let text =
+            row.textContent.toLowerCase();
+
+        if (text.includes(input)) {
+
+            row.style.display = "";
+
+        } else {
+
+            row.style.display = "none";
+
+        }
+
+    });
+
+}
+
+</script>
+
+</body>
+
+</html>

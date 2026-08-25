@@ -1,0 +1,954 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>Create Account | ClinicQueue</title>
+
+
+    <style>
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            min-height: 100vh;
+
+            font-family:
+                Inter,
+                -apple-system,
+                BlinkMacSystemFont,
+                "Segoe UI",
+                Arial,
+                sans-serif;
+
+            background: #f4f8f7;
+
+            color: #172033;
+
+            display: flex;
+
+            align-items: center;
+
+            justify-content: center;
+
+            padding: 30px;
+        }
+
+
+        /* =====================================
+           MAIN CONTAINER
+        ===================================== */
+
+        .register-container {
+
+            width: 100%;
+
+            max-width: 1120px;
+
+            min-height: 680px;
+
+            display: grid;
+
+            grid-template-columns: 0.9fr 1.1fr;
+
+            background: white;
+
+            border-radius: 22px;
+
+            overflow: hidden;
+
+            box-shadow:
+                0 25px 70px rgba(15, 23, 42, 0.13);
+        }
+
+
+        /* =====================================
+           LEFT IMAGE SECTION
+        ===================================== */
+
+        .image-section {
+
+            position: relative;
+
+            min-height: 680px;
+
+            background:
+                linear-gradient(
+                    rgba(8, 65, 61, 0.55),
+                    rgba(8, 65, 61, 0.72)
+                ),
+                url("https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?auto=format&fit=crop&w=1200&q=85");
+
+            background-size: cover;
+
+            background-position: center;
+        }
+
+
+        .image-content {
+
+            position: absolute;
+
+            left: 45px;
+
+            right: 45px;
+
+            bottom: 45px;
+
+            color: white;
+        }
+
+
+        .brand {
+
+            display: flex;
+
+            align-items: center;
+
+            gap: 10px;
+
+            margin-bottom: 28px;
+        }
+
+
+        .brand-mark {
+
+            width: 42px;
+
+            height: 42px;
+
+            border-radius: 12px;
+
+            background: white;
+
+            color: #0f766e;
+
+            display: flex;
+
+            align-items: center;
+
+            justify-content: center;
+
+            font-size: 21px;
+
+            font-weight: 800;
+        }
+
+
+        .brand-name {
+
+            font-size: 22px;
+
+            font-weight: 800;
+        }
+
+
+        .image-content h1 {
+
+            font-size: 42px;
+
+            line-height: 1.1;
+
+            letter-spacing: -1.5px;
+
+            margin-bottom: 17px;
+        }
+
+
+        .image-content p {
+
+            color: #d8f5f1;
+
+            font-size: 15px;
+
+            line-height: 1.7;
+
+            max-width: 430px;
+        }
+
+
+        .security-note {
+
+            margin-top: 25px;
+
+            padding-top: 18px;
+
+            border-top: 1px solid rgba(255,255,255,0.25);
+
+            font-size: 12px;
+
+            color: #d8f5f1;
+        }
+
+
+        /* =====================================
+           FORM SECTION
+        ===================================== */
+
+        .form-section {
+
+            padding: 55px 65px;
+
+            display: flex;
+
+            flex-direction: column;
+
+            justify-content: center;
+        }
+
+
+        .form-header {
+
+            margin-bottom: 30px;
+        }
+
+
+        .form-header .label {
+
+            color: #0f766e;
+
+            font-size: 12px;
+
+            font-weight: 800;
+
+            text-transform: uppercase;
+
+            letter-spacing: 1.3px;
+
+            margin-bottom: 8px;
+        }
+
+
+        .form-header h2 {
+
+            font-size: 32px;
+
+            letter-spacing: -1px;
+
+            margin-bottom: 8px;
+        }
+
+
+        .form-header p {
+
+            color: #64748b;
+
+            font-size: 14px;
+        }
+
+
+        /* =====================================
+           FLASH MESSAGES
+        ===================================== */
+
+        .messages {
+
+            margin-bottom: 20px;
+        }
+
+
+        .message {
+
+            background: #fff7ed;
+
+            border: 1px solid #fed7aa;
+
+            color: #9a3412;
+
+            padding: 12px 14px;
+
+            border-radius: 9px;
+
+            font-size: 13px;
+
+            margin-bottom: 8px;
+        }
+
+
+        /* =====================================
+           FORM
+        ===================================== */
+
+        form {
+
+            display: flex;
+
+            flex-direction: column;
+
+            gap: 17px;
+        }
+
+
+        .field {
+
+            display: flex;
+
+            flex-direction: column;
+
+            gap: 7px;
+        }
+
+
+        .field-row {
+
+            display: grid;
+
+            grid-template-columns: 1fr 1fr;
+
+            gap: 15px;
+        }
+
+
+        label {
+
+            font-size: 13px;
+
+            font-weight: 700;
+
+            color: #334155;
+        }
+
+
+        input,
+        select {
+
+            width: 100%;
+
+            height: 46px;
+
+            border: 1px solid #d8dee6;
+
+            border-radius: 9px;
+
+            padding: 0 13px;
+
+            background: #fff;
+
+            color: #172033;
+
+            font-size: 14px;
+
+            outline: none;
+
+            transition: 0.2s;
+        }
+
+
+        input::placeholder {
+
+            color: #a0a9b5;
+        }
+
+
+        input:focus,
+        select:focus {
+
+            border-color: #0f766e;
+
+            box-shadow:
+                0 0 0 3px rgba(15,118,110,0.10);
+        }
+
+
+        .field-help {
+
+            color: #94a3b8;
+
+            font-size: 11px;
+        }
+
+
+        /* =====================================
+           SPECIALIZATION
+        ===================================== */
+
+        #specialization {
+
+            background: #fafafa;
+        }
+
+
+        /* =====================================
+           BUTTON
+        ===================================== */
+
+        .submit-btn {
+
+            width: 100%;
+
+            height: 49px;
+
+            border: none;
+
+            border-radius: 9px;
+
+            background: #0f766e;
+
+            color: white;
+
+            font-size: 14px;
+
+            font-weight: 800;
+
+            cursor: pointer;
+
+            margin-top: 5px;
+
+            transition: 0.2s;
+        }
+
+
+        .submit-btn:hover {
+
+            background: #115e59;
+
+            transform: translateY(-1px);
+
+            box-shadow:
+                0 8px 20px rgba(15,118,110,0.18);
+        }
+
+
+        /* =====================================
+           LOGIN
+        ===================================== */
+
+        .login-text {
+
+            text-align: center;
+
+            margin-top: 24px;
+
+            color: #64748b;
+
+            font-size: 13px;
+        }
+
+
+        .login-text a {
+
+            color: #0f766e;
+
+            font-weight: 800;
+
+            text-decoration: none;
+        }
+
+
+        .login-text a:hover {
+
+            text-decoration: underline;
+        }
+
+
+        /* =====================================
+           FOOTNOTE
+        ===================================== */
+
+        .form-footnote {
+
+            text-align: center;
+
+            margin-top: 20px;
+
+            color: #94a3b8;
+
+            font-size: 11px;
+
+            line-height: 1.6;
+        }
+
+
+        /* =====================================
+           MOBILE
+        ===================================== */
+
+        @media (max-width: 850px) {
+
+            body {
+
+                padding: 15px;
+
+            }
+
+            .register-container {
+
+                grid-template-columns: 1fr;
+
+            }
+
+            .image-section {
+
+                min-height: 300px;
+
+            }
+
+            .image-content {
+
+                left: 30px;
+
+                right: 30px;
+
+                bottom: 30px;
+
+            }
+
+            .image-content h1 {
+
+                font-size: 32px;
+
+            }
+
+            .security-note {
+
+                display: none;
+
+            }
+
+            .form-section {
+
+                padding: 40px 30px;
+
+            }
+
+        }
+
+
+        @media (max-width: 500px) {
+
+            body {
+
+                padding: 0;
+
+            }
+
+            .register-container {
+
+                min-height: 100vh;
+
+                border-radius: 0;
+
+            }
+
+            .image-section {
+
+                min-height: 250px;
+
+            }
+
+            .form-section {
+
+                padding: 35px 22px;
+
+            }
+
+            .field-row {
+
+                grid-template-columns: 1fr;
+
+            }
+
+            .form-header h2 {
+
+                font-size: 28px;
+
+            }
+
+        }
+
+    </style>
+    <link
+    rel="stylesheet"
+    href="{{ url_for('static', filename='accessibility.css') }}"
+>
+
+</head>
+
+
+<body>
+
+
+<div class="register-container">
+
+
+    <!-- =====================================
+         IMAGE / BRAND
+    ===================================== -->
+
+    <section class="image-section">
+
+        <div class="image-content">
+
+
+            <div class="brand">
+
+                <div class="brand-mark">
+                    C
+                </div>
+
+                <div class="brand-name">
+                    ClinicQueue
+                </div>
+
+            </div>
+
+
+            <h1>
+                Healthcare that
+                respects your time.
+            </h1>
+
+
+            <p>
+
+                Create your ClinicQueue account and
+                take control of your appointments,
+                queue position and clinic visits.
+
+            </p>
+
+
+            <div class="security-note">
+
+                Your account is protected and designed
+                for a secure healthcare experience.
+
+            </div>
+
+
+        </div>
+
+    </section>
+
+
+
+    <!-- =====================================
+         REGISTRATION FORM
+    ===================================== -->
+
+    <section class="form-section">
+
+
+        <div class="form-header">
+
+            <div class="label">
+                Get Started
+            </div>
+
+            <h2>
+                Create your account
+            </h2>
+
+            <p>
+                Enter your information to get started
+                with ClinicQueue.
+            </p>
+
+        </div>
+
+
+
+        <!-- FLASH MESSAGES -->
+
+        {% with messages = get_flashed_messages() %}
+
+            {% if messages %}
+
+                <div class="messages">
+
+                    {% for message in messages %}
+
+                        <div class="message">
+                            {{ message }}
+                        </div>
+
+                    {% endfor %}
+
+                </div>
+
+            {% endif %}
+
+        {% endwith %}
+
+
+
+        <!-- REGISTRATION FORM -->
+
+        <form method="POST">
+
+
+            <!-- FULL NAME -->
+
+            <div class="field">
+
+                <label for="full_name">
+                    Full Name
+                </label>
+
+                <input
+                    type="text"
+                    id="full_name"
+                    name="full_name"
+                    placeholder="Enter your full name"
+                    required
+                >
+
+            </div>
+
+
+
+            <!-- EMAIL + PHONE -->
+
+            <div class="field-row">
+
+
+                <div class="field">
+
+                    <label for="email">
+                        Email Address
+                    </label>
+
+                    <input
+                        type="email"
+                        id="email"
+                        name="email"
+                        placeholder="you@example.com"
+                        required
+                    >
+
+                </div>
+
+
+                <div class="field">
+
+                    <label for="phone">
+                        Phone Number
+                    </label>
+
+                    <input
+                        type="tel"
+                        id="phone"
+                        name="phone"
+                        placeholder="+237..."
+                    >
+
+                </div>
+
+
+            </div>
+
+
+
+            <!-- PASSWORD -->
+
+            <div class="field">
+
+                <label for="password">
+                    Password
+                </label>
+
+                <input
+                    type="password"
+                    id="password"
+                    name="password"
+                    placeholder="Create a secure password"
+                    required
+                >
+
+                <div class="field-help">
+                    Use a password you do not share with anyone.
+                </div>
+
+            </div>
+
+
+
+            <!-- ACCOUNT TYPE -->
+
+            <div class="field">
+
+                <label for="role">
+                    Account Type
+                </label>
+
+                <select
+                    id="role"
+                    name="role"
+                    required
+                >
+
+                    <option value="patient">
+                        Patient
+                    </option>
+
+                    <option value="doctor">
+                        Doctor
+                    </option>
+
+                </select>
+
+            </div>
+
+
+
+            <!-- SPECIALIZATION -->
+
+            <div class="field">
+
+                <label for="specialization">
+                    Doctor Specialization
+                </label>
+
+                <input
+                    type="text"
+                    id="specialization"
+                    name="specialization"
+                    placeholder="Example: General Medicine"
+                >
+
+                <div class="field-help">
+                    Complete this field if you are registering as a doctor.
+                </div>
+
+            </div>
+
+
+
+            <!-- SUBMIT -->
+
+            <button
+                type="submit"
+                class="submit-btn"
+            >
+                Create Account
+            </button>
+
+
+        </form>
+
+
+
+        <!-- LOGIN -->
+
+        <div class="login-text">
+
+            Already have an account?
+
+            <a href="{{ url_for('auth.login') }}">
+                Sign in
+            </a>
+
+        </div>
+
+
+        <div class="form-footnote">
+
+            By creating an account, you agree to use
+            ClinicQueue responsibly and provide accurate
+            information.
+
+        </div>
+
+
+    </section>
+
+
+</div>
+
+<!-- =====================================================
+     CLINICQUEUE ACCESSIBILITY
+===================================================== -->
+
+<div class="accessibility-wrapper">
+
+    <div
+        id="accessibilityPanel"
+        class="accessibility-panel"
+    >
+
+        <div class="accessibility-title">
+            Accessibility
+        </div>
+
+
+        <button
+            id="inversionOption"
+            class="accessibility-option"
+            type="button"
+        >
+            <span class="accessibility-icon">◐</span>
+            <span>Color Inversion</span>
+        </button>
+
+
+        <button
+            id="textOption"
+            class="accessibility-option"
+            type="button"
+        >
+            <span class="accessibility-icon">🔠</span>
+            <span>Large Text</span>
+        </button>
+
+
+        <button
+            id="readOption"
+            class="accessibility-option"
+            type="button"
+        >
+            <span class="accessibility-icon">🔊</span>
+            <span>Read Page Aloud</span>
+        </button>
+
+
+        <button
+            id="contrastOption"
+            class="accessibility-option"
+            type="button"
+        >
+            <span class="accessibility-icon">🎨</span>
+            <span>High Contrast</span>
+        </button>
+
+
+        <button
+            id="accessibilityReset"
+            class="accessibility-reset"
+            type="button"
+        >
+            Reset Accessibility
+        </button>
+
+    </div>
+
+
+    <button
+        id="accessibilityToggle"
+        class="accessibility-button"
+        type="button"
+        aria-label="Open accessibility options"
+        title="Accessibility"
+    >
+        ♿
+    </button>
+
+</div>
+
+
+<script
+    src="{{ url_for('static', filename='accessibility.js') }}"
+></script>
+</body>
+
+</html>

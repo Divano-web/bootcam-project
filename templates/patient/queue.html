@@ -1,0 +1,1026 @@
+```html
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>
+        ClinicQueue | {{ t["my_queue"] }}
+    </title>
+
+
+    <style>
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+
+        body {
+
+            min-height: 100vh;
+
+            font-family:
+                Arial,
+                Helvetica,
+                sans-serif;
+
+            background: #f3f7f6;
+
+            color: #172033;
+
+            padding: 30px;
+        }
+
+
+        .page {
+
+            max-width: 1050px;
+
+            margin: auto;
+        }
+
+
+        /* =========================
+           HEADER
+        ========================== */
+
+        .topbar {
+
+            display: flex;
+
+            justify-content: space-between;
+
+            align-items: center;
+
+            margin-bottom: 25px;
+
+            gap: 15px;
+        }
+
+
+        .brand {
+
+            display: flex;
+
+            align-items: center;
+
+            gap: 10px;
+        }
+
+
+        .brand-mark {
+
+            width: 40px;
+
+            height: 40px;
+
+            border-radius: 10px;
+
+            background: #0f766e;
+
+            color: white;
+
+            display: flex;
+
+            align-items: center;
+
+            justify-content: center;
+
+            font-weight: bold;
+
+            font-size: 18px;
+        }
+
+
+        .brand-name {
+
+            font-size: 21px;
+
+            font-weight: 800;
+        }
+
+
+        .header-actions {
+
+            display: flex;
+
+            align-items: center;
+
+            gap: 10px;
+
+            flex-wrap: wrap;
+        }
+
+
+        /* =========================
+           LANGUAGE
+        ========================== */
+
+        .language-form select {
+
+            padding: 10px 12px;
+
+            border-radius: 8px;
+
+            border: 1px solid #d8e3e1;
+
+            background: white;
+
+            color: #172033;
+
+            font-size: 13px;
+
+            cursor: pointer;
+        }
+
+
+        .language-form select:focus {
+
+            outline: none;
+
+            border-color: #0f766e;
+        }
+
+
+        .back-button {
+
+            text-decoration: none;
+
+            color: #0f766e;
+
+            background: white;
+
+            border: 1px solid #d8e3e1;
+
+            padding: 10px 16px;
+
+            border-radius: 8px;
+
+            font-size: 13px;
+
+            font-weight: bold;
+        }
+
+
+        .back-button:hover {
+
+            background: #0f766e;
+
+            color: white;
+        }
+
+
+        /* =========================
+           HERO
+        ========================== */
+
+        .hero {
+
+            position: relative;
+
+            min-height: 220px;
+
+            border-radius: 18px;
+
+            overflow: hidden;
+
+            margin-bottom: 25px;
+
+            background:
+
+                linear-gradient(
+                    rgba(5, 65, 61, 0.67),
+                    rgba(5, 65, 61, 0.78)
+                ),
+
+                url("https://images.unsplash.com/photo-1586773860418-d37222d8fce3?auto=format&fit=crop&w=1400&q=85");
+
+            background-size: cover;
+
+            background-position: center;
+        }
+
+
+        .hero-content {
+
+            padding: 38px;
+
+            color: white;
+        }
+
+
+        .hero-label {
+
+            color: #b9e8e3;
+
+            font-size: 11px;
+
+            text-transform: uppercase;
+
+            letter-spacing: 1.5px;
+
+            font-weight: bold;
+
+            margin-bottom: 10px;
+        }
+
+
+        .hero h1 {
+
+            font-size: 32px;
+
+            margin-bottom: 10px;
+        }
+
+
+        .hero p {
+
+            color: #d8efed;
+
+            font-size: 14px;
+
+            line-height: 1.6;
+
+            max-width: 600px;
+        }
+
+
+        /* =========================
+           QUEUE NUMBER CARD
+        ========================== */
+
+        .queue-number-card {
+
+            background: white;
+
+            border-radius: 18px;
+
+            padding: 35px;
+
+            text-align: center;
+
+            box-shadow:
+                0 10px 35px rgba(15, 23, 42, 0.07);
+
+            margin-bottom: 25px;
+        }
+
+
+        .queue-label {
+
+            color: #64748b;
+
+            font-size: 12px;
+
+            text-transform: uppercase;
+
+            letter-spacing: 1.5px;
+
+            font-weight: bold;
+
+            margin-bottom: 12px;
+        }
+
+
+        .queue-number {
+
+            font-size: 72px;
+
+            line-height: 1;
+
+            font-weight: 900;
+
+            color: #0f766e;
+
+            letter-spacing: 2px;
+
+            margin-bottom: 18px;
+        }
+
+
+        /* =========================
+           STATUS
+        ========================== */
+
+        .status-badge {
+
+            display: inline-flex;
+
+            align-items: center;
+
+            justify-content: center;
+
+            padding: 9px 18px;
+
+            border-radius: 50px;
+
+            font-size: 12px;
+
+            font-weight: bold;
+
+            text-transform: uppercase;
+
+            letter-spacing: 0.7px;
+        }
+
+
+        .status-waiting {
+
+            background: #fff7ed;
+
+            color: #c2410c;
+        }
+
+
+        .status-called {
+
+            background: #ecfdf5;
+
+            color: #047857;
+        }
+
+
+        .status-serving {
+
+            background: #eff6ff;
+
+            color: #1d4ed8;
+        }
+
+
+        .status-completed {
+
+            background: #f1f5f9;
+
+            color: #475569;
+        }
+
+
+        .status-cancelled {
+
+            background: #fef2f2;
+
+            color: #b91c1c;
+        }
+
+
+        /* =========================
+           INFORMATION GRID
+        ========================== */
+
+        .information {
+
+            display: grid;
+
+            grid-template-columns:
+                repeat(2, 1fr);
+
+            gap: 18px;
+
+            margin-bottom: 25px;
+        }
+
+
+        .info-card {
+
+            background: white;
+
+            border-radius: 14px;
+
+            padding: 23px;
+
+            box-shadow:
+                0 8px 25px rgba(15, 23, 42, 0.05);
+        }
+
+
+        .info-card span {
+
+            display: block;
+
+            color: #64748b;
+
+            font-size: 11px;
+
+            text-transform: uppercase;
+
+            letter-spacing: 1px;
+
+            font-weight: bold;
+
+            margin-bottom: 8px;
+        }
+
+
+        .info-card strong {
+
+            display: block;
+
+            font-size: 16px;
+
+            color: #172033;
+        }
+
+
+        /* =========================
+           WAITING MESSAGE
+        ========================== */
+
+        .queue-message {
+
+            background: white;
+
+            border-radius: 16px;
+
+            padding: 28px;
+
+            margin-bottom: 25px;
+
+            border-left: 5px solid #0f766e;
+
+            box-shadow:
+                0 8px 25px rgba(15, 23, 42, 0.05);
+        }
+
+
+        .queue-message h2 {
+
+            font-size: 20px;
+
+            margin-bottom: 8px;
+        }
+
+
+        .queue-message p {
+
+            color: #64748b;
+
+            font-size: 14px;
+
+            line-height: 1.6;
+        }
+
+
+        /* =========================
+           ACTIONS
+        ========================== */
+
+        .actions {
+
+            display: flex;
+
+            gap: 12px;
+
+            flex-wrap: wrap;
+        }
+
+
+        .action {
+
+            text-decoration: none;
+
+            padding: 13px 19px;
+
+            border-radius: 9px;
+
+            font-size: 13px;
+
+            font-weight: bold;
+
+            transition: 0.2s;
+        }
+
+
+        .primary {
+
+            background: #0f766e;
+
+            color: white;
+        }
+
+
+        .primary:hover {
+
+            background: #115e59;
+
+            transform: translateY(-1px);
+        }
+
+
+        .secondary {
+
+            background: white;
+
+            color: #0f766e;
+
+            border: 1px solid #d8e3e1;
+        }
+
+
+        .secondary:hover {
+
+            border-color: #0f766e;
+
+            background: #f0fdfa;
+        }
+
+
+        /* =========================
+           MOBILE
+        ========================== */
+
+        @media (max-width: 700px) {
+
+            body {
+                padding: 15px;
+            }
+
+
+            .topbar {
+
+                flex-direction: column;
+
+                align-items: flex-start;
+
+                gap: 15px;
+            }
+
+
+            .header-actions {
+
+                width: 100%;
+            }
+
+
+            .information {
+
+                grid-template-columns: 1fr;
+            }
+
+
+            .queue-number {
+
+                font-size: 58px;
+            }
+
+
+            .hero h1 {
+
+                font-size: 27px;
+            }
+
+
+            .hero-content {
+
+                padding: 28px;
+            }
+
+
+            .language-form,
+            .language-form select {
+
+                width: 100%;
+            }
+
+        }
+
+    </style>
+    <link
+    rel="stylesheet"
+    href="{{ url_for('static', filename='accessibility.css') }}"
+>
+
+
+</head>
+
+
+<body>
+
+
+<div class="page">
+
+
+    <!-- =========================
+         TOP BAR
+    ========================== -->
+
+    <header class="topbar">
+
+
+        <div class="brand">
+
+            <div class="brand-mark">
+                C
+            </div>
+
+            <div class="brand-name">
+                ClinicQueue
+            </div>
+
+        </div>
+
+
+        <div class="header-actions">
+
+
+            <!-- LANGUAGE SELECTOR -->
+
+            <form
+                class="language-form"
+                method="POST"
+                action="{{ url_for('auth.change_language') }}"
+            >
+
+                <select
+                    name="language"
+                    onchange="this.form.submit()"
+                    aria-label="{{ t['language'] }}"
+                >
+
+                    <option
+                        value="English"
+                        {% if session.get('language', 'English') == 'English' %}
+                            selected
+                        {% endif %}
+                    >
+                        🇬🇧 English
+                    </option>
+
+
+                    <option
+                        value="French"
+                        {% if session.get('language') == 'French' %}
+                            selected
+                        {% endif %}
+                    >
+                        🇫🇷 Français
+                    </option>
+
+
+                    <option
+                        value="Pidgin"
+                        {% if session.get('language') == 'Pidgin' %}
+                            selected
+                        {% endif %}
+                    >
+                        🇨🇲 Pidgin English
+                    </option>
+
+                </select>
+
+            </form>
+
+
+            <!-- BACK -->
+
+            <a
+                class="back-button"
+                href="{{ url_for('patient.dashboard') }}"
+            >
+                ← {{ t["dashboard"] }}
+            </a>
+
+
+        </div>
+
+
+    </header>
+
+
+
+    <!-- =========================
+         HERO
+    ========================== -->
+
+    <section class="hero">
+
+        <div class="hero-content">
+
+
+            <div class="hero-label">
+                {{ t["live_queue"] }}
+            </div>
+
+
+            <h1>
+                {{ t["my_queue"] }}
+            </h1>
+
+
+            <p>
+                {{ t["queue_wait"] }}
+            </p>
+
+
+        </div>
+
+    </section>
+
+
+
+    <!-- =========================
+         QUEUE NUMBER
+    ========================== -->
+
+    <section class="queue-number-card">
+
+
+        <div class="queue-label">
+            {{ t["your_queue_number"] }}
+        </div>
+
+
+        <div class="queue-number">
+
+            Q{{ "%03d"|format(queue.queue_number) }}
+
+        </div>
+
+
+
+        {% if queue.status == "waiting" %}
+
+            <span class="status-badge status-waiting">
+                {{ t["waiting"] }}
+            </span>
+
+
+        {% elif queue.status == "called" %}
+
+            <span class="status-badge status-called">
+                {{ t["called"] }}
+            </span>
+
+
+        {% elif queue.status == "serving" %}
+
+            <span class="status-badge status-serving">
+                {{ t["serving"] }}
+            </span>
+
+
+        {% elif queue.status == "completed" %}
+
+            <span class="status-badge status-completed">
+                {{ t["completed"] }}
+            </span>
+
+
+        {% elif queue.status == "cancelled" %}
+
+            <span class="status-badge status-cancelled">
+                {{ t["cancelled"] if t.get("cancelled") else queue.status|capitalize }}
+            </span>
+
+
+        {% else %}
+
+            <span class="status-badge status-waiting">
+                {{ queue.status|capitalize }}
+            </span>
+
+        {% endif %}
+
+
+    </section>
+
+
+
+    <!-- =========================
+         QUEUE INFORMATION
+    ========================== -->
+
+    <section class="information">
+
+
+        <div class="info-card">
+
+            <span>
+                {{ t["clinic"] }}
+            </span>
+
+            <strong>
+                {{ queue.clinic_name }}
+            </strong>
+
+        </div>
+
+
+        <div class="info-card">
+
+            <span>
+                {{ t["queue_number"] }}
+            </span>
+
+            <strong>
+                Q{{ "%03d"|format(queue.queue_number) }}
+            </strong>
+
+        </div>
+
+
+    </section>
+
+
+
+    <!-- =========================
+         STATUS MESSAGE
+    ========================== -->
+
+    <section class="queue-message">
+
+
+        {% if queue.status == "waiting" %}
+
+            <h2>
+                {{ t["waiting"] }}
+            </h2>
+
+            <p>
+                {{ t["queue_wait"] }}
+            </p>
+
+
+        {% elif queue.status == "called" %}
+
+            <h2>
+                {{ t["called"] }}
+            </h2>
+
+            <p>
+                {{ t["queue_wait"] }}
+            </p>
+
+
+        {% elif queue.status == "serving" %}
+
+            <h2>
+                {{ t["consultation_in_progress"] }}
+            </h2>
+
+            <p>
+                {{ t["scheduled_consultation"] }}
+            </p>
+
+
+        {% elif queue.status == "completed" %}
+
+            <h2>
+                {{ t["completed"] }}
+            </h2>
+
+            <p>
+                {{ t["complete_consultation"] }}
+            </p>
+
+
+        {% elif queue.status == "cancelled" %}
+
+            <h2>
+                {{ t["cancelled"] if t.get("cancelled") else queue.status|capitalize }}
+            </h2>
+
+            <p>
+                {{ t["queue_wait"] }}
+            </p>
+
+
+        {% endif %}
+
+
+    </section>
+
+
+
+    <!-- =========================
+         ACTIONS
+    ========================== -->
+
+    <div class="actions">
+
+
+        <a
+            class="action primary"
+            href="{{ url_for('appointment.my_appointments') }}"
+        >
+            {{ t["my_appointments"] }}
+        </a>
+
+
+        <a
+            class="action secondary"
+            href="{{ url_for('patient.dashboard') }}"
+        >
+            {{ t["dashboard"] }}
+        </a>
+
+
+        <a
+            class="action secondary"
+            href="{{ request.url }}"
+        >
+            ↻ {{ t["live_queue"] }}
+        </a>
+
+
+    </div>
+
+
+</div>
+
+<!-- =====================================================
+     CLINICQUEUE ACCESSIBILITY
+===================================================== -->
+
+<div class="accessibility-wrapper">
+
+    <div
+        id="accessibilityPanel"
+        class="accessibility-panel"
+    >
+
+        <div class="accessibility-title">
+            Accessibility
+        </div>
+
+
+        <button
+            id="inversionOption"
+            class="accessibility-option"
+            type="button"
+        >
+            <span class="accessibility-icon">◐</span>
+            <span>Color Inversion</span>
+        </button>
+
+
+        <button
+            id="textOption"
+            class="accessibility-option"
+            type="button"
+        >
+            <span class="accessibility-icon">🔠</span>
+            <span>Large Text</span>
+        </button>
+
+
+        <button
+            id="readOption"
+            class="accessibility-option"
+            type="button"
+        >
+            <span class="accessibility-icon">🔊</span>
+            <span>Read Page Aloud</span>
+        </button>
+
+
+        <button
+            id="contrastOption"
+            class="accessibility-option"
+            type="button"
+        >
+            <span class="accessibility-icon">🎨</span>
+            <span>High Contrast</span>
+        </button>
+
+
+        <button
+            id="accessibilityReset"
+            class="accessibility-reset"
+            type="button"
+        >
+            Reset Accessibility
+        </button>
+
+    </div>
+
+
+    <button
+        id="accessibilityToggle"
+        class="accessibility-button"
+        type="button"
+        aria-label="Open accessibility options"
+        title="Accessibility"
+    >
+        ♿
+    </button>
+
+</div>
+
+
+<script
+    src="{{ url_for('static', filename='accessibility.js') }}"
+></script>
+</body>
+
+</html>
